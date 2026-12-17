@@ -1,0 +1,215 @@
+{
+  "benchmark": "MTEB(eng, v2)",
+  "mteb_version": "2.28.6",
+  "model_id": "axiomorph-research/Axiomorph-EmbeddingGemma2-99M-v1",
+  "hf_revision": "be112168ac34626094bce91236f63f6e086df7f1",
+  "base_model": "google/embeddinggemma-2",
+  "license": "Apache-2.0",
+  "text_total_params": 233253632,
+  "text_active_params": 99035904,
+  "text_embed_params": 134217728,
+  "full_multimodal_params": 706622496,
+  "modalities": [
+    "text",
+    "image",
+    "audio",
+    "video"
+  ],
+  "max_tokens": 8192,
+  "embed_dim": 768,
+  "num_tasks": 41,
+  "mean_task": 65.5264,
+  "mean_type": 61.4519,
+  "category_averages": {
+    "Classification": 85.094,
+    "Clustering": 48.4084,
+    "PairClassification": 84.9226,
+    "Reranking": 45.046,
+    "Retrieval": 50.4487,
+    "STS": 81.6215,
+    "Summarization": 34.6221
+  },
+  "tasks": {
+    "AmazonCounterfactualClassification": {
+      "type": "Classification",
+      "score": 91.1493
+    },
+    "ArXivHierarchicalClusteringP2P": {
+      "type": "Clustering",
+      "score": 61.648
+    },
+    "ArXivHierarchicalClusteringS2S": {
+      "type": "Clustering",
+      "score": 56.7352
+    },
+    "ArguAna": {
+      "type": "Retrieval",
+      "score": 64.043
+    },
+    "AskUbuntuDupQuestions": {
+      "type": "Reranking",
+      "score": 58.476
+    },
+    "BIOSSES": {
+      "type": "STS",
+      "score": 82.2115
+    },
+    "Banking77Classification": {
+      "type": "Classification",
+      "score": 82.3604
+    },
+    "BiorxivClusteringP2P.v2": {
+      "type": "Clustering",
+      "score": 43.0288
+    },
+    "CQADupstackGamingRetrieval": {
+      "type": "Retrieval",
+      "score": 54.587
+    },
+    "CQADupstackUnixRetrieval": {
+      "type": "Retrieval",
+      "score": 39.393
+    },
+    "ClimateFEVERHardNegatives": {
+      "type": "Retrieval",
+      "score": 27.504
+    },
+    "FEVERHardNegatives": {
+      "type": "Retrieval",
+      "score": 80.083
+    },
+    "FiQA2018": {
+      "type": "Retrieval",
+      "score": 31.066
+    },
+    "HotpotQAHardNegatives": {
+      "type": "Retrieval",
+      "score": 69.731
+    },
+    "ImdbClassification": {
+      "type": "Classification",
+      "score": 87.8928
+    },
+    "MTOPDomainClassification": {
+      "type": "Classification",
+      "score": 97.5764
+    },
+    "MassiveIntentClassification": {
+      "type": "Classification",
+      "score": 81.6812
+    },
+    "MassiveScenarioClassification": {
+      "type": "Classification",
+      "score": 87.5454
+    },
+    "MedrxivClusteringP2P.v2": {
+      "type": "Clustering",
+      "score": 39.7129
+    },
+    "MedrxivClusteringS2S.v2": {
+      "type": "Clustering",
+      "score": 35.8933
+    },
+    "MindSmallReranking": {
+      "type": "Reranking",
+      "score": 31.616
+    },
+    "SCIDOCS": {
+      "type": "Retrieval",
+      "score": 16.755
+    },
+    "SICK-R": {
+      "type": "STS",
+      "score": 81.599
+    },
+    "STS12": {
+      "type": "STS",
+      "score": 75.9118
+    },
+    "STS13": {
+      "type": "STS",
+      "score": 84.6839
+    },
+    "STS14": {
+      "type": "STS",
+      "score": 81.4614
+    },
+    "STS15": {
+      "type": "STS",
+      "score": 87.444
+    },
+    "STS17": {
+      "type": "STS",
+      "score": 89.5998
+    },
+    "STS22.v2": {
+      "type": "STS",
+      "score": 66.1562
+    },
+    "STSBenchmark": {
+      "type": "STS",
+      "score": 85.5263
+    },
+    "SprintDuplicateQuestions": {
+      "type": "PairClassification",
+      "score": 95.452
+    },
+    "StackExchangeClustering.v2": {
+      "type": "Clustering",
+      "score": 61.7332
+    },
+    "StackExchangeClusteringP2P.v2": {
+      "type": "Clustering",
+      "score": 45.4637
+    },
+    "SummEvalSummarization.v2": {
+      "type": "Summarization",
+      "score": 34.6221
+    },
+    "TRECCOVID": {
+      "type": "Retrieval",
+      "score": 74.511
+    },
+    "Touche2020Retrieval.v3": {
+      "type": "Retrieval",
+      "score": 46.814
+    },
+    "ToxicConversationsClassification": {
+      "type": "Classification",
+      "score": 86.0352
+    },
+    "TweetSentimentExtractionClassification": {
+      "type": "Classification",
+      "score": 66.511
+    },
+    "TwentyNewsgroupsClustering.v2": {
+      "type": "Clustering",
+      "score": 43.052
+    },
+    "TwitterSemEval2015": {
+      "type": "PairClassification",
+      "score": 73.237
+    },
+    "TwitterURLCorpus": {
+      "type": "PairClassification",
+      "score": 86.0787
+    }
+  },
+  "mieb_5_zero_shot": {
+    "mean": 67.8836,
+    "tasks": {
+      "CIFAR100ZeroShot": 72.03,
+      "FER2013ZeroShot": 59.432,
+      "OxfordPetsZeroShot": 48.406,
+      "STS13VisualSTS": 75.2272,
+      "VidoreTabfquadRetrieval": 84.323
+    }
+  },
+  "code_retrieval_zero_shot": {
+    "mean": 51.195,
+    "tasks": {
+      "CosQA": 40.125,
+      "SyntheticText2SQL": 62.265
+    }
+  }
+}

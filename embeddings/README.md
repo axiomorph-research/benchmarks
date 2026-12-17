@@ -14,10 +14,11 @@ Standard drop-in dense `SentenceTransformer` checkpoints (`safetensors`, `trust_
 | Model | Base Family | Total / Active Params | Context | Mean (Task) | Mean (Type) | Retrieval (10) | Upstream MTEB Status & Report |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | [**`Axiomorph-Harrier-250M-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-Harrier-250M-v1) *(MIT)* | `microsoft/harrier-oss-v1-270m` | `249.85M` / **`82.08M`** | `32K` | **`67.09`** | **`62.09`** | **`54.27`** | [Report](models/harrier-250m-v1.md) · [JSON](mteb_eng_v2_harrier250m_summary.json) · [`mteb#6295`](https://github.com/embeddings-benchmark/mteb/pull/6295) *(merged)* · [`results#926`](https://github.com/embeddings-benchmark/results/pull/926) *(open)* |
+| [**`Axiomorph-EmbeddingGemma2-99M-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-EmbeddingGemma2-99M-v1) *(Apache-2.0, Multimodal)* | `google/embeddinggemma-2` | `233.25M` / **`99.04M`** | `8K` | **`65.53`** | **`61.45`** | `50.45` | [Report](models/embeddinggemma2-99m-v1.md) · [JSON](mteb_eng_v2_embeddinggemma2_99m_v1_summary.json) · Public HF *(MTEB PR staged)* |
 | [**`Axiomorph-BGE-Base-99M-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-BGE-Base-99M-v1) *(MIT)* | `BAAI/bge-base-en-v1.5` | **`99.15M`** / `75.71M` | `512` | **`64.95`** | **`60.57`** | `53.78` | [Report](models/bge-base-99m-v1.md) · [JSON](mteb_eng_v2_sub100m_summary.json) · [`mteb#6274`](https://github.com/embeddings-benchmark/mteb/pull/6274) + [`results#922`](https://github.com/embeddings-benchmark/results/pull/922) *(**both merged**)* |
 | [**`Axiomorph-Arctic-Embed-99M-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-Arctic-Embed-99M-v1) *(Apache-2.0)* | `Snowflake/snowflake-arctic-embed-m-v1.5` | **`99.15M`** / `75.71M` | `512` | **`60.99`** | **`56.86`** | **`56.97`** | [Report](models/arctic-embed-99m-v1.md) · [JSON](mteb_eng_v2_sub100m_summary.json) · [`mteb#6274`](https://github.com/embeddings-benchmark/mteb/pull/6274) + [`results#922`](https://github.com/embeddings-benchmark/results/pull/922) *(**both merged**)* |
 
-*Reference baselines (`mteb 2.28.6` / live MTEB): `microsoft/harrier-oss-v1-270m` (`268.1M` / `100.3M` active) `67.77` Task / `62.09` Type · `codefuse-ai/F2LLM-v2-160M` (`159.2M` / `62.1M` active) `65.97` Task / `60.85` Type (`65.17` live) · `BAAI/bge-base-en-v1.5` (`109.5M`) `65.27` Task / `60.89` Type · `Snowflake/snowflake-arctic-embed-m-v1.5` (`109.5M`) `61.29` Task / `58.01` Retrieval.*
+*Reference baselines (`mteb 2.28.6` / live MTEB): `google/embeddinggemma-2` (`271.0M` / `136.8M` active) `67.53` Task / `63.16` Type · `microsoft/harrier-oss-v1-270m` (`268.1M` / `100.3M` active) `67.77` Task / `62.09` Type · `codefuse-ai/F2LLM-v2-160M` (`159.2M` / `62.1M` active) `65.97` Task / `60.85` Type (`65.17` live) · `BAAI/bge-base-en-v1.5` (`109.5M`) `65.27` Task / `60.89` Type · `Snowflake/snowflake-arctic-embed-m-v1.5` (`109.5M`) `61.29` Task / `58.01` Retrieval.*
 
 ---
 
@@ -39,7 +40,7 @@ results = mteb.evaluate(model, tasks=benchmark.tasks, encode_kwargs={"batch_size
 
 ## Acknowledgments
 
-- **Microsoft (`microsoft/harrier-oss-v1-270m`)**, **BAAI (`BAAI/bge-base-en-v1.5`)**, and **Snowflake AI Research (`Snowflake/snowflake-arctic-embed-m-v1.5`)** for open MIT / Apache-2.0 base models.
+- **Google (`google/embeddinggemma-2`)**, **Microsoft (`microsoft/harrier-oss-v1-270m`)**, **BAAI (`BAAI/bge-base-en-v1.5`)**, and **Snowflake AI Research (`Snowflake/snowflake-arctic-embed-m-v1.5`)** for open MIT / Apache-2.0 base models.
 - **MTEB Authors (`embeddings-benchmark/mteb`)** for the standardized 41-task `MTEB(eng, v2)` benchmark suite and open evaluation harness.
 
 ## Citation
@@ -57,6 +58,7 @@ results = mteb.evaluate(model, tasks=benchmark.tasks, encode_kwargs={"batch_size
 
 ## License & Attribution
 
+- `Axiomorph-EmbeddingGemma2-99M-v1`: Derived from `google/embeddinggemma-2` under the **Apache License 2.0**.
 - `Axiomorph-Harrier-250M-v1`: Derived from `microsoft/harrier-oss-v1-270m` under the **MIT License**.
 - `Axiomorph-BGE-Base-99M-v1`: Derived from `BAAI/bge-base-en-v1.5` under the **MIT License**.
 - `Axiomorph-Arctic-Embed-99M-v1`: Derived from `Snowflake/snowflake-arctic-embed-m-v1.5` under the **Apache License 2.0**.
