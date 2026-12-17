@@ -1,0 +1,185 @@
+domain,stream,n_test,n_windows,method,vus_pr,auroc,window_f1,event_recall_2pct_far
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_24ae8d.csv,3421,2,Rolling Z-Score,0.15857,0.523119,0.953737,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_24ae8d.csv,3421,2,IsolationForest,0.158607,0.523514,0.906426,0.5
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_24ae8d.csv,3421,2,Adaptive Kalman (IAKF),0.150727,0.491903,0.953737,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_24ae8d.csv,3421,2,Axiomorph-AD-v1,0.189387,0.576115,0.890365,0.5
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_53ea38.csv,3421,2,Rolling Z-Score,0.223945,0.604803,0.99382,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_53ea38.csv,3421,2,IsolationForest,0.296518,0.595348,0.991369,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_53ea38.csv,3421,2,Adaptive Kalman (IAKF),0.141222,0.526092,0.99382,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_53ea38.csv,3421,2,Axiomorph-AD-v1,0.189127,0.570921,0.978102,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_5f5533.csv,3421,2,Rolling Z-Score,0.108292,0.384177,0.663366,0.5
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_5f5533.csv,3421,2,IsolationForest,0.099476,0.386337,0.644231,0.5
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_5f5533.csv,3421,2,Adaptive Kalman (IAKF),0.189634,0.570171,1.0,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_5f5533.csv,3421,2,Axiomorph-AD-v1,0.428905,0.705111,0.972189,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_77c1ca.csv,3421,1,Rolling Z-Score,0.156964,0.59552,0.974607,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_77c1ca.csv,3421,1,IsolationForest,0.156074,0.569131,0.960667,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_77c1ca.csv,3421,1,Adaptive Kalman (IAKF),0.142886,0.556615,0.975787,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_77c1ca.csv,3421,1,Axiomorph-AD-v1,0.194705,0.517942,0.975787,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_825cc2.csv,3421,1,Rolling Z-Score,0.353932,0.555819,0.992764,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_825cc2.csv,3421,1,IsolationForest,0.344641,0.554659,0.995646,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_825cc2.csv,3421,1,Adaptive Kalman (IAKF),0.163081,0.480375,0.998544,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_825cc2.csv,3421,1,Axiomorph-AD-v1,0.421845,0.600415,0.971671,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_ac20cd.csv,3421,1,Rolling Z-Score,0.487105,0.799644,1.0,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_ac20cd.csv,3421,1,IsolationForest,0.384063,0.79216,1.0,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_ac20cd.csv,3421,1,Adaptive Kalman (IAKF),0.130591,0.314476,0.997525,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_ac20cd.csv,3421,1,Axiomorph-AD-v1,0.491374,0.719626,1.0,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_fe7f93.csv,3421,3,Rolling Z-Score,0.178524,0.487205,0.794118,0.666667
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_fe7f93.csv,3421,3,IsolationForest,0.202053,0.413808,0.8,0.666667
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_fe7f93.csv,3421,3,Adaptive Kalman (IAKF),0.138646,0.457009,0.79646,0.666667
+realAWSCloudwatch,realAWSCloudwatch/ec2_cpu_utilization_fe7f93.csv,3421,3,Axiomorph-AD-v1,0.219062,0.548063,0.79063,0.666667
+realAWSCloudwatch,realAWSCloudwatch/ec2_disk_write_bytes_1ef3de.csv,4014,1,Rolling Z-Score,0.13419,0.459484,0.992655,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_disk_write_bytes_1ef3de.csv,4014,1,IsolationForest,0.178348,0.566739,1.0,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_disk_write_bytes_1ef3de.csv,4014,1,Adaptive Kalman (IAKF),0.139304,0.554938,0.991614,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_disk_write_bytes_1ef3de.csv,4014,1,Axiomorph-AD-v1,0.120128,0.527418,0.753785,0.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_disk_write_bytes_c0d644.csv,3421,3,Rolling Z-Score,0.188023,0.567225,0.767045,0.666667
+realAWSCloudwatch,realAWSCloudwatch/ec2_disk_write_bytes_c0d644.csv,3421,3,IsolationForest,0.206177,0.564048,0.772532,0.666667
+realAWSCloudwatch,realAWSCloudwatch/ec2_disk_write_bytes_c0d644.csv,3421,3,Adaptive Kalman (IAKF),0.199244,0.563042,0.780347,0.666667
+realAWSCloudwatch,realAWSCloudwatch/ec2_disk_write_bytes_c0d644.csv,3421,3,Axiomorph-AD-v1,0.190293,0.569781,0.699482,0.333333
+realAWSCloudwatch,realAWSCloudwatch/ec2_network_in_257a54.csv,3421,1,Rolling Z-Score,0.232171,0.378505,1.0,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_network_in_257a54.csv,3421,1,IsolationForest,0.268228,0.552755,1.0,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_network_in_257a54.csv,3421,1,Adaptive Kalman (IAKF),0.320999,0.734467,1.0,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_network_in_257a54.csv,3421,1,Axiomorph-AD-v1,0.231852,0.372657,1.0,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_network_in_5abac7.csv,4014,2,Rolling Z-Score,0.248663,0.695501,1.0,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_network_in_5abac7.csv,4014,2,IsolationForest,0.254004,0.679169,0.989562,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_network_in_5abac7.csv,4014,2,Adaptive Kalman (IAKF),0.221456,0.709232,0.993711,1.0
+realAWSCloudwatch,realAWSCloudwatch/ec2_network_in_5abac7.csv,4014,2,Axiomorph-AD-v1,0.190673,0.701555,0.869725,0.5
+realAWSCloudwatch,realAWSCloudwatch/elb_request_count_8c0756.csv,3421,2,Rolling Z-Score,0.169115,0.482548,0.998758,1.0
+realAWSCloudwatch,realAWSCloudwatch/elb_request_count_8c0756.csv,3421,2,IsolationForest,0.18963,0.45943,0.998758,1.0
+realAWSCloudwatch,realAWSCloudwatch/elb_request_count_8c0756.csv,3421,2,Adaptive Kalman (IAKF),0.152494,0.525485,0.998758,1.0
+realAWSCloudwatch,realAWSCloudwatch/elb_request_count_8c0756.csv,3421,2,Axiomorph-AD-v1,0.15208,0.524352,0.997519,1.0
+realAWSCloudwatch,realAWSCloudwatch/grok_asg_anomaly.csv,3922,3,Rolling Z-Score,0.155058,0.500961,0.538818,0.333333
+realAWSCloudwatch,realAWSCloudwatch/grok_asg_anomaly.csv,3922,3,IsolationForest,0.138481,0.45219,0.496795,0.333333
+realAWSCloudwatch,realAWSCloudwatch/grok_asg_anomaly.csv,3922,3,Adaptive Kalman (IAKF),0.209636,0.644167,0.985169,1.0
+realAWSCloudwatch,realAWSCloudwatch/grok_asg_anomaly.csv,3922,3,Axiomorph-AD-v1,0.271857,0.681434,0.885714,0.333333
+realAWSCloudwatch,realAWSCloudwatch/iio_us-east-1_i-a2eb1cd9_NetworkIn.csv,1035,2,Rolling Z-Score,0.344494,0.725985,0.972973,1.0
+realAWSCloudwatch,realAWSCloudwatch/iio_us-east-1_i-a2eb1cd9_NetworkIn.csv,1035,2,IsolationForest,0.220172,0.577628,0.961832,1.0
+realAWSCloudwatch,realAWSCloudwatch/iio_us-east-1_i-a2eb1cd9_NetworkIn.csv,1035,2,Adaptive Kalman (IAKF),0.23446,0.665593,0.936803,1.0
+realAWSCloudwatch,realAWSCloudwatch/iio_us-east-1_i-a2eb1cd9_NetworkIn.csv,1035,2,Axiomorph-AD-v1,0.14147,0.495093,0.780186,0.5
+realAWSCloudwatch,realAWSCloudwatch/rds_cpu_utilization_cc0c53.csv,3421,2,Rolling Z-Score,0.363251,0.804241,0.997519,1.0
+realAWSCloudwatch,realAWSCloudwatch/rds_cpu_utilization_cc0c53.csv,3421,2,IsolationForest,0.360265,0.810675,0.98893,1.0
+realAWSCloudwatch,realAWSCloudwatch/rds_cpu_utilization_cc0c53.csv,3421,2,Adaptive Kalman (IAKF),0.266459,0.682401,0.99505,1.0
+realAWSCloudwatch,realAWSCloudwatch/rds_cpu_utilization_cc0c53.csv,3421,2,Axiomorph-AD-v1,0.391871,0.651222,0.967509,1.0
+realAWSCloudwatch,realAWSCloudwatch/rds_cpu_utilization_e47b3b.csv,3421,2,Rolling Z-Score,0.114024,0.401457,0.932715,1.0
+realAWSCloudwatch,realAWSCloudwatch/rds_cpu_utilization_e47b3b.csv,3421,2,IsolationForest,0.121882,0.416517,0.648387,0.5
+realAWSCloudwatch,realAWSCloudwatch/rds_cpu_utilization_e47b3b.csv,3421,2,Adaptive Kalman (IAKF),0.175144,0.497945,0.99505,1.0
+realAWSCloudwatch,realAWSCloudwatch/rds_cpu_utilization_e47b3b.csv,3421,2,Axiomorph-AD-v1,0.533227,0.759239,0.975728,1.0
+realAdExchange,realAdExchange/exchange-2_cpc_results.csv,1390,1,Rolling Z-Score,0.102627,0.450778,0.898072,0.0
+realAdExchange,realAdExchange/exchange-2_cpc_results.csv,1390,1,IsolationForest,0.090268,0.380383,0.75463,0.0
+realAdExchange,realAdExchange/exchange-2_cpc_results.csv,1390,1,Adaptive Kalman (IAKF),0.111513,0.474608,0.855643,0.0
+realAdExchange,realAdExchange/exchange-2_cpc_results.csv,1390,1,Axiomorph-AD-v1,0.089031,0.367988,0.928775,1.0
+realAdExchange,realAdExchange/exchange-2_cpm_results.csv,1374,2,Rolling Z-Score,0.17497,0.552362,0.944606,1.0
+realAdExchange,realAdExchange/exchange-2_cpm_results.csv,1374,2,IsolationForest,0.12479,0.495966,0.648,0.5
+realAdExchange,realAdExchange/exchange-2_cpm_results.csv,1374,2,Adaptive Kalman (IAKF),0.151339,0.520164,0.931034,1.0
+realAdExchange,realAdExchange/exchange-2_cpm_results.csv,1374,2,Axiomorph-AD-v1,0.263884,0.664431,0.920455,0.5
+realAdExchange,realAdExchange/exchange-3_cpc_results.csv,1301,3,Rolling Z-Score,0.279813,0.57349,0.993506,1.0
+realAdExchange,realAdExchange/exchange-3_cpc_results.csv,1301,3,IsolationForest,0.368661,0.642248,1.0,1.0
+realAdExchange,realAdExchange/exchange-3_cpc_results.csv,1301,3,Adaptive Kalman (IAKF),0.241447,0.575573,0.987097,1.0
+realAdExchange,realAdExchange/exchange-3_cpc_results.csv,1301,3,Axiomorph-AD-v1,0.322097,0.58072,0.987097,1.0
+realAdExchange,realAdExchange/exchange-3_cpm_results.csv,1301,1,Rolling Z-Score,0.116711,0.252539,1.0,1.0
+realAdExchange,realAdExchange/exchange-3_cpm_results.csv,1301,1,IsolationForest,0.091877,0.3161,0.980769,1.0
+realAdExchange,realAdExchange/exchange-3_cpm_results.csv,1301,1,Adaptive Kalman (IAKF),0.141575,0.419394,1.0,1.0
+realAdExchange,realAdExchange/exchange-3_cpm_results.csv,1301,1,Axiomorph-AD-v1,0.15981,0.400008,1.0,1.0
+realAdExchange,realAdExchange/exchange-4_cpc_results.csv,1390,3,Rolling Z-Score,0.310446,0.709704,0.875332,0.666667
+realAdExchange,realAdExchange/exchange-4_cpc_results.csv,1390,3,IsolationForest,0.245374,0.696386,0.909091,0.666667
+realAdExchange,realAdExchange/exchange-4_cpc_results.csv,1390,3,Adaptive Kalman (IAKF),0.283802,0.650726,0.850515,0.666667
+realAdExchange,realAdExchange/exchange-4_cpc_results.csv,1390,3,Axiomorph-AD-v1,0.36298,0.702229,0.829146,0.666667
+realAdExchange,realAdExchange/exchange-4_cpm_results.csv,1390,4,Rolling Z-Score,0.310975,0.594035,0.851211,0.75
+realAdExchange,realAdExchange/exchange-4_cpm_results.csv,1390,4,IsolationForest,0.208524,0.558156,0.763975,0.5
+realAdExchange,realAdExchange/exchange-4_cpm_results.csv,1390,4,Adaptive Kalman (IAKF),0.320381,0.661272,0.851211,0.75
+realAdExchange,realAdExchange/exchange-4_cpm_results.csv,1390,4,Axiomorph-AD-v1,0.3685,0.657278,0.83959,0.75
+realKnownCause,realKnownCause/ambient_temperature_system_failure.csv,6171,2,Rolling Z-Score,0.389017,0.743981,0.997253,1.0
+realKnownCause,realKnownCause/ambient_temperature_system_failure.csv,6171,2,IsolationForest,0.327244,0.780847,0.916088,0.5
+realKnownCause,realKnownCause/ambient_temperature_system_failure.csv,6171,2,Adaptive Kalman (IAKF),0.144903,0.529135,0.919569,0.5
+realKnownCause,realKnownCause/ambient_temperature_system_failure.csv,6171,2,Axiomorph-AD-v1,0.345643,0.794235,0.972539,1.0
+realKnownCause,realKnownCause/cpu_utilization_asg_misconfiguration.csv,15336,1,Rolling Z-Score,0.430872,0.864732,0.995022,1.0
+realKnownCause,realKnownCause/cpu_utilization_asg_misconfiguration.csv,15336,1,IsolationForest,0.640372,0.844988,0.998003,1.0
+realKnownCause,realKnownCause/cpu_utilization_asg_misconfiguration.csv,15336,1,Adaptive Kalman (IAKF),0.12768,0.60348,0.991402,1.0
+realKnownCause,realKnownCause/cpu_utilization_asg_misconfiguration.csv,15336,1,Axiomorph-AD-v1,0.244441,0.821599,0.969599,1.0
+realKnownCause,realKnownCause/ec2_request_latency_system_failure.csv,3421,3,Rolling Z-Score,0.191195,0.508249,1.0,1.0
+realKnownCause,realKnownCause/ec2_request_latency_system_failure.csv,3421,3,IsolationForest,0.154419,0.490035,1.0,1.0
+realKnownCause,realKnownCause/ec2_request_latency_system_failure.csv,3421,3,Adaptive Kalman (IAKF),0.180565,0.479933,0.998557,1.0
+realKnownCause,realKnownCause/ec2_request_latency_system_failure.csv,3421,3,Axiomorph-AD-v1,0.209287,0.518446,0.989986,1.0
+realKnownCause,realKnownCause/machine_temperature_system_failure.csv,20579,4,Rolling Z-Score,0.497647,0.769119,0.979063,1.0
+realKnownCause,realKnownCause/machine_temperature_system_failure.csv,20579,4,IsolationForest,0.458745,0.733278,0.990177,1.0
+realKnownCause,realKnownCause/machine_temperature_system_failure.csv,20579,4,Adaptive Kalman (IAKF),0.149269,0.493369,0.981181,1.0
+realKnownCause,realKnownCause/machine_temperature_system_failure.csv,20579,4,Axiomorph-AD-v1,0.388106,0.731369,0.98759,1.0
+realKnownCause,realKnownCause/nyc_taxi.csv,8766,5,Rolling Z-Score,0.166542,0.477405,0.921228,0.8
+realKnownCause,realKnownCause/nyc_taxi.csv,8766,5,IsolationForest,0.182103,0.526714,0.869291,0.8
+realKnownCause,realKnownCause/nyc_taxi.csv,8766,5,Adaptive Kalman (IAKF),0.14174,0.419617,0.885372,0.8
+realKnownCause,realKnownCause/nyc_taxi.csv,8766,5,Axiomorph-AD-v1,0.24134,0.686628,0.861423,0.8
+realKnownCause,realKnownCause/rogue_agent_key_hold.csv,1593,2,Rolling Z-Score,0.258889,0.723378,0.689655,0.5
+realKnownCause,realKnownCause/rogue_agent_key_hold.csv,1593,2,IsolationForest,0.287785,0.724868,0.749507,1.0
+realKnownCause,realKnownCause/rogue_agent_key_hold.csv,1593,2,Adaptive Kalman (IAKF),0.11602,0.369764,0.924574,1.0
+realKnownCause,realKnownCause/rogue_agent_key_hold.csv,1593,2,Axiomorph-AD-v1,0.216018,0.707368,0.801688,0.5
+realKnownCause,realKnownCause/rogue_agent_key_updown.csv,4511,2,Rolling Z-Score,0.166601,0.599867,0.944742,1.0
+realKnownCause,realKnownCause/rogue_agent_key_updown.csv,4511,2,IsolationForest,0.155222,0.565375,0.92901,1.0
+realKnownCause,realKnownCause/rogue_agent_key_updown.csv,4511,2,Adaptive Kalman (IAKF),0.164247,0.60594,0.961015,1.0
+realKnownCause,realKnownCause/rogue_agent_key_updown.csv,4511,2,Axiomorph-AD-v1,0.218265,0.68893,0.963636,1.0
+realTraffic,realTraffic/TravelTime_387.csv,2123,3,Rolling Z-Score,0.2229,0.546022,0.923933,0.666667
+realTraffic,realTraffic/TravelTime_387.csv,2123,3,IsolationForest,0.249385,0.630796,0.863085,0.333333
+realTraffic,realTraffic/TravelTime_387.csv,2123,3,Adaptive Kalman (IAKF),0.307858,0.755736,0.929104,1.0
+realTraffic,realTraffic/TravelTime_387.csv,2123,3,Axiomorph-AD-v1,0.351943,0.767698,0.939623,1.0
+realTraffic,realTraffic/TravelTime_451.csv,1831,1,Rolling Z-Score,0.253526,0.616013,1.0,1.0
+realTraffic,realTraffic/TravelTime_451.csv,1831,1,IsolationForest,0.303002,0.622531,1.0,1.0
+realTraffic,realTraffic/TravelTime_451.csv,1831,1,Adaptive Kalman (IAKF),0.192261,0.526342,0.995413,1.0
+realTraffic,realTraffic/TravelTime_451.csv,1831,1,Axiomorph-AD-v1,0.112478,0.217132,0.997701,1.0
+realTraffic,realTraffic/occupancy_6005.csv,2017,1,Rolling Z-Score,0.163771,0.529371,0.991701,1.0
+realTraffic,realTraffic/occupancy_6005.csv,2017,1,IsolationForest,0.141511,0.478703,0.995833,1.0
+realTraffic,realTraffic/occupancy_6005.csv,2017,1,Adaptive Kalman (IAKF),0.118565,0.381607,0.993763,1.0
+realTraffic,realTraffic/occupancy_6005.csv,2017,1,Axiomorph-AD-v1,0.15264,0.519784,0.977505,1.0
+realTraffic,realTraffic/occupancy_t4013.csv,2119,2,Rolling Z-Score,0.300593,0.6374,1.0,1.0
+realTraffic,realTraffic/occupancy_t4013.csv,2119,2,IsolationForest,0.318754,0.618204,1.0,1.0
+realTraffic,realTraffic/occupancy_t4013.csv,2119,2,Adaptive Kalman (IAKF),0.209826,0.532839,1.0,1.0
+realTraffic,realTraffic/occupancy_t4013.csv,2119,2,Axiomorph-AD-v1,0.588408,0.803615,1.0,1.0
+realTraffic,realTraffic/speed_6005.csv,2119,1,Rolling Z-Score,0.164251,0.504801,1.0,1.0
+realTraffic,realTraffic/speed_6005.csv,2119,1,IsolationForest,0.205731,0.600305,1.0,1.0
+realTraffic,realTraffic/speed_6005.csv,2119,1,Adaptive Kalman (IAKF),0.119417,0.438558,0.995833,1.0
+realTraffic,realTraffic/speed_6005.csv,2119,1,Axiomorph-AD-v1,0.193518,0.502326,1.0,1.0
+realTraffic,realTraffic/speed_7578.csv,919,4,Rolling Z-Score,0.477105,0.738889,0.970711,1.0
+realTraffic,realTraffic/speed_7578.csv,919,4,IsolationForest,0.512198,0.756699,0.920635,0.75
+realTraffic,realTraffic/speed_7578.csv,919,4,Adaptive Kalman (IAKF),0.282979,0.681292,0.97479,1.0
+realTraffic,realTraffic/speed_7578.csv,919,4,Axiomorph-AD-v1,0.644038,0.809239,0.928,0.75
+realTraffic,realTraffic/speed_t4013.csv,2114,2,Rolling Z-Score,0.283879,0.519751,1.0,1.0
+realTraffic,realTraffic/speed_t4013.csv,2114,2,IsolationForest,0.28375,0.527062,1.0,1.0
+realTraffic,realTraffic/speed_t4013.csv,2114,2,Adaptive Kalman (IAKF),0.245817,0.511436,1.0,1.0
+realTraffic,realTraffic/speed_t4013.csv,2114,2,Axiomorph-AD-v1,0.574738,0.805721,1.0,1.0
+realTweets,realTweets/Twitter_volume_AAPL.csv,14677,4,Rolling Z-Score,0.253095,0.661843,0.972443,1.0
+realTweets,realTweets/Twitter_volume_AAPL.csv,14677,4,IsolationForest,0.318775,0.680758,0.989408,1.0
+realTweets,realTweets/Twitter_volume_AAPL.csv,14677,4,Adaptive Kalman (IAKF),0.209129,0.628099,0.969475,1.0
+realTweets,realTweets/Twitter_volume_AAPL.csv,14677,4,Axiomorph-AD-v1,0.266126,0.689627,0.974233,1.0
+realTweets,realTweets/Twitter_volume_AMZN.csv,14045,4,Rolling Z-Score,0.20723,0.555367,0.986883,1.0
+realTweets,realTweets/Twitter_volume_AMZN.csv,14045,4,IsolationForest,0.215675,0.569498,0.986575,1.0
+realTweets,realTweets/Twitter_volume_AMZN.csv,14045,4,Adaptive Kalman (IAKF),0.186626,0.537978,0.983811,1.0
+realTweets,realTweets/Twitter_volume_AMZN.csv,14045,4,Axiomorph-AD-v1,0.176038,0.490919,0.969623,1.0
+realTweets,realTweets/Twitter_volume_CRM.csv,13510,3,Rolling Z-Score,0.314865,0.617192,0.999686,1.0
+realTweets,realTweets/Twitter_volume_CRM.csv,13510,3,IsolationForest,0.332267,0.642166,0.991905,1.0
+realTweets,realTweets/Twitter_volume_CRM.csv,13510,3,Adaptive Kalman (IAKF),0.224841,0.620057,0.996871,1.0
+realTweets,realTweets/Twitter_volume_CRM.csv,13510,3,Axiomorph-AD-v1,0.285645,0.591119,0.991905,1.0
+realTweets,realTweets/Twitter_volume_CVS.csv,14401,3,Rolling Z-Score,0.17713,0.503811,0.999345,1.0
+realTweets,realTweets/Twitter_volume_CVS.csv,14401,3,IsolationForest,0.17319,0.49817,0.985788,1.0
+realTweets,realTweets/Twitter_volume_CVS.csv,14401,3,Adaptive Kalman (IAKF),0.163453,0.496203,0.986107,1.0
+realTweets,realTweets/Twitter_volume_CVS.csv,14401,3,Axiomorph-AD-v1,0.191911,0.499312,0.995109,1.0
+realTweets,realTweets/Twitter_volume_FB.csv,13452,2,Rolling Z-Score,0.141918,0.484905,0.996222,1.0
+realTweets,realTweets/Twitter_volume_FB.csv,13452,2,IsolationForest,0.140962,0.489305,0.978658,1.0
+realTweets,realTweets/Twitter_volume_FB.csv,13452,2,Adaptive Kalman (IAKF),0.139446,0.473234,0.997164,1.0
+realTweets,realTweets/Twitter_volume_FB.csv,13452,2,Axiomorph-AD-v1,0.153111,0.502378,0.999053,1.0
+realTweets,realTweets/Twitter_volume_GOOG.csv,13459,3,Rolling Z-Score,0.249914,0.65869,0.931382,1.0
+realTweets,realTweets/Twitter_volume_GOOG.csv,13459,3,IsolationForest,0.261293,0.659861,0.83704,0.666667
+realTweets,realTweets/Twitter_volume_GOOG.csv,13459,3,Adaptive Kalman (IAKF),0.175971,0.516509,0.975145,1.0
+realTweets,realTweets/Twitter_volume_GOOG.csv,13459,3,Axiomorph-AD-v1,0.251991,0.631453,0.946151,1.0
+realTweets,realTweets/Twitter_volume_IBM.csv,13503,2,Rolling Z-Score,0.156367,0.512506,0.997491,1.0
+realTweets,realTweets/Twitter_volume_IBM.csv,13503,2,IsolationForest,0.157078,0.507785,0.94306,1.0
+realTweets,realTweets/Twitter_volume_IBM.csv,13503,2,Adaptive Kalman (IAKF),0.143388,0.549363,0.994994,1.0
+realTweets,realTweets/Twitter_volume_IBM.csv,13503,2,Axiomorph-AD-v1,0.154169,0.55747,0.997804,1.0
+realTweets,realTweets/Twitter_volume_KO.csv,13467,3,Rolling Z-Score,0.169169,0.491251,0.997172,1.0
+realTweets,realTweets/Twitter_volume_KO.csv,13467,3,IsolationForest,0.179382,0.466693,0.962401,1.0
+realTweets,realTweets/Twitter_volume_KO.csv,13467,3,Adaptive Kalman (IAKF),0.161557,0.52492,0.996859,1.0
+realTweets,realTweets/Twitter_volume_KO.csv,13467,3,Axiomorph-AD-v1,0.213715,0.557155,0.990019,1.0
+realTweets,realTweets/Twitter_volume_PFE.csv,14918,4,Rolling Z-Score,0.200209,0.606675,0.983891,1.0
+realTweets,realTweets/Twitter_volume_PFE.csv,14918,4,IsolationForest,0.2131,0.610266,0.946929,1.0
+realTweets,realTweets/Twitter_volume_PFE.csv,14918,4,Adaptive Kalman (IAKF),0.193963,0.603991,0.98055,1.0
+realTweets,realTweets/Twitter_volume_PFE.csv,14918,4,Axiomorph-AD-v1,0.16932,0.550618,0.981762,1.0
+realTweets,realTweets/Twitter_volume_UPS.csv,14849,5,Rolling Z-Score,0.182014,0.589111,0.888204,0.8
+realTweets,realTweets/Twitter_volume_UPS.csv,14849,5,IsolationForest,0.202021,0.578178,0.984166,1.0
+realTweets,realTweets/Twitter_volume_UPS.csv,14849,5,Adaptive Kalman (IAKF),0.162774,0.577898,0.922048,1.0
+realTweets,realTweets/Twitter_volume_UPS.csv,14849,5,Axiomorph-AD-v1,0.174923,0.572661,0.95281,1.0

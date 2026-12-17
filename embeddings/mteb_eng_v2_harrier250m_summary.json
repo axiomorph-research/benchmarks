@@ -1,0 +1,189 @@
+{
+  "benchmark": "MTEB(eng, v2)",
+  "mteb_version": "2.28.6",
+  "model_id": "axiomorph-research/Axiomorph-Harrier-250M-v1",
+  "hf_revision": "c1fad814015a63ffc9df3a0b22d4ea872d3ab456",
+  "base_model": "microsoft/harrier-oss-v1-270m",
+  "license": "MIT",
+  "params": 249850496,
+  "max_tokens": 32768,
+  "embed_dim": 640,
+  "num_tasks": 41,
+  "mean_task": 67.0909,
+  "mean_type": 62.0865,
+  "category_averages": {
+    "Classification": 83.4002,
+    "Clustering": 52.1872,
+    "PairClassification": 83.7928,
+    "Reranking": 45.5875,
+    "Retrieval": 54.2662,
+    "STS": 83.18,
+    "Summarization": 32.1912
+  },
+  "tasks": {
+    "AmazonCounterfactualClassification": {
+      "type": "Classification",
+      "score": 91.5224
+    },
+    "ArXivHierarchicalClusteringP2P": {
+      "type": "Clustering",
+      "score": 60.6438
+    },
+    "ArXivHierarchicalClusteringS2S": {
+      "type": "Clustering",
+      "score": 59.0834
+    },
+    "ArguAna": {
+      "type": "Retrieval",
+      "score": 62.92
+    },
+    "AskUbuntuDupQuestions": {
+      "type": "Reranking",
+      "score": 59.692
+    },
+    "BIOSSES": {
+      "type": "STS",
+      "score": 87.6249
+    },
+    "Banking77Classification": {
+      "type": "Classification",
+      "score": 80.7305
+    },
+    "BiorxivClusteringP2P.v2": {
+      "type": "Clustering",
+      "score": 46.4155
+    },
+    "CQADupstackGamingRetrieval": {
+      "type": "Retrieval",
+      "score": 57.326
+    },
+    "CQADupstackUnixRetrieval": {
+      "type": "Retrieval",
+      "score": 39.719
+    },
+    "ClimateFEVERHardNegatives": {
+      "type": "Retrieval",
+      "score": 27.719
+    },
+    "FEVERHardNegatives": {
+      "type": "Retrieval",
+      "score": 78.605
+    },
+    "FiQA2018": {
+      "type": "Retrieval",
+      "score": 39.84
+    },
+    "HotpotQAHardNegatives": {
+      "type": "Retrieval",
+      "score": 66.191
+    },
+    "ImdbClassification": {
+      "type": "Classification",
+      "score": 95.1004
+    },
+    "MTOPDomainClassification": {
+      "type": "Classification",
+      "score": 96.3725
+    },
+    "MassiveIntentClassification": {
+      "type": "Classification",
+      "score": 71.4997
+    },
+    "MassiveScenarioClassification": {
+      "type": "Classification",
+      "score": 77.5622
+    },
+    "MedrxivClusteringP2P.v2": {
+      "type": "Clustering",
+      "score": 41.3205
+    },
+    "MedrxivClusteringS2S.v2": {
+      "type": "Clustering",
+      "score": 38.9534
+    },
+    "MindSmallReranking": {
+      "type": "Reranking",
+      "score": 31.483
+    },
+    "SCIDOCS": {
+      "type": "Retrieval",
+      "score": 20.697
+    },
+    "SICK-R": {
+      "type": "STS",
+      "score": 81.5779
+    },
+    "STS12": {
+      "type": "STS",
+      "score": 79.8399
+    },
+    "STS13": {
+      "type": "STS",
+      "score": 85.4045
+    },
+    "STS14": {
+      "type": "STS",
+      "score": 82.0971
+    },
+    "STS15": {
+      "type": "STS",
+      "score": 89.0298
+    },
+    "STS17": {
+      "type": "STS",
+      "score": 90.2864
+    },
+    "STS22.v2": {
+      "type": "STS",
+      "score": 65.762
+    },
+    "STSBenchmark": {
+      "type": "STS",
+      "score": 86.9979
+    },
+    "SprintDuplicateQuestions": {
+      "type": "PairClassification",
+      "score": 95.4093
+    },
+    "StackExchangeClustering.v2": {
+      "type": "Clustering",
+      "score": 68.7984
+    },
+    "StackExchangeClusteringP2P.v2": {
+      "type": "Clustering",
+      "score": 46.0301
+    },
+    "SummEvalSummarization.v2": {
+      "type": "Summarization",
+      "score": 32.1912
+    },
+    "TRECCOVID": {
+      "type": "Retrieval",
+      "score": 84.067
+    },
+    "Touche2020Retrieval.v3": {
+      "type": "Retrieval",
+      "score": 65.578
+    },
+    "ToxicConversationsClassification": {
+      "type": "Classification",
+      "score": 82.6514
+    },
+    "TweetSentimentExtractionClassification": {
+      "type": "Classification",
+      "score": 71.7629
+    },
+    "TwentyNewsgroupsClustering.v2": {
+      "type": "Clustering",
+      "score": 56.2529
+    },
+    "TwitterSemEval2015": {
+      "type": "PairClassification",
+      "score": 69.8719
+    },
+    "TwitterURLCorpus": {
+      "type": "PairClassification",
+      "score": 86.0973
+    }
+  }
+}

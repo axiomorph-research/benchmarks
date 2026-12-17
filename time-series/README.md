@@ -1,0 +1,66 @@
+# Time-Series Foundation Model Benchmarks (`Salesforce GIFT-Eval`)
+
+**Organization:** `axiomorph-research`  
+**Benchmark Suite:** Official 97-configuration [`Salesforce/GiftEval`](https://huggingface.co/datasets/Salesforce/GiftEval) (`7` domains, `10` frequencies, `short`/`medium`/`long` horizons)  
+**Benchmark Hub:** [`axiomorph-research/benchmarks`](https://github.com/axiomorph-research/benchmarks)  
+**Contact:** `evals@axiomorph-research.org`
+
+All checkpoints below are standard drop-in `safetensors` models (`trust_remote_code=False`, zero test-data contamination) evaluated across all 97 official GIFT-Eval configurations. Click any model's **Report** link for full 7-domain breakdowns, horizon splits, charts, and reproduction commands.
+
+---
+
+## 1. Recommended Releases (97-Configuration Official `GIFT-Eval`)
+
+| Model | Base Family | Params | Official Norm CRPS (↓) | Official Norm MASE (↓) | Mean WQL (↓) | Mean MSIS (↓) | Upstream / Ledger |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| [**`Axiomorph-TiRex2-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-TiRex2-v1) | `NX-AI/TiRex-2` *(univariate)* | `82.5M` | **`0.4657`** *(-0.26%)* | **`0.6763`** *(-0.20%)* | `0.19428` | `21.312` *(-2.05%)* | [Report](models/tirex2-v1.md) · [CSV](all_results_tirex2.csv) · [`gift-eval#286`](https://github.com/SalesforceAIResearch/gift-eval/pull/286) |
+| [**`Axiomorph-Chronos2-v2`**](https://huggingface.co/axiomorph-research/Axiomorph-Chronos2-v2) | `amazon/chronos-2` | `119.5M` | **`0.4766`** *(-1.82%)* | **`0.6930`** *(-0.69%)* | `0.19961` *(-4.02%)* | `18.941` *(-3.89%)* | [Report](models/chronos2-v2.md) · [CSV](all_results_chronos2_v2.csv) |
+| [**`Axiomorph-Chronos2-99M-v2`**](https://huggingface.co/axiomorph-research/Axiomorph-Chronos2-99M-v2) | `amazon/chronos-2` *(`<100M`)* | **`99.94M`** | **`0.4768`** *(-1.78%)* | **`0.6953`** *(-0.36%)* | **`0.19868`** *(-4.47%)* | **`18.688`** *(-5.17%)* | [Report](models/chronos2-99m-v2.md) · [CSV](all_results_chronos2_99m_v2.csv) |
+| [**`Axiomorph-TimesFM2.5-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-TimesFM2.5-v1) | `google/timesfm-2.5-200m` | `200M` | **`0.4883`** *(-0.40%)* | **`0.7043`** *(-0.10%)* | `0.20951` | `21.406` *(-3.81%)* | [Report](models/timesfm25-v1.md) · [CSV](all_results_timesfm25.csv) · [`gift-eval#284`](https://github.com/SalesforceAIResearch/gift-eval/pull/284) |
+| [**`Axiomorph-ChronosBolt-Base-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-ChronosBolt-Base-v1) | `amazon/chronos-bolt-base` | `205M` | **`0.5571`** *(-0.90%, 72/97W)* | **`0.8056`** *(-0.49%)* | `0.21823` *(-0.44%)* | `27.755` *(-4.57%, 40/42 med+long)* | [Report](models/chronos-bolt-base-v1.md) · [CSV](all_results_chronos_bolt_base_v1.csv) · `fev-bench` `17/20W` |
+| [**`Axiomorph-ChronosBolt-Small-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-ChronosBolt-Small-v1) | `amazon/chronos-bolt-small` | **`47.7M`** | **`0.5630`** *(-2.38%, 69/97W)* | `0.8228` *(+0.08%, 58/97W)* | **`0.22291`** *(-2.86%)* | **`28.131`** *(-13.71%, 42/42 med+long)* | [Report](models/chronos-bolt-small-v1.md) · [CSV](all_results_chronos_bolt_small_v1.csv) · `fev-bench` `17/20W` |
+
+*Reference stock baselines (97 configs): `NX-AI/TiRex-2-gifteval-pretrain` `0.4669` CRPS / `0.6777` MASE · `amazon/chronos-2` (`119.5M`) `0.4854` CRPS / `0.6978` MASE / `0.20797` Mean WQL / `19.707` MSIS · `google/timesfm-2.5-200m-pytorch` `0.4903` CRPS / `0.7050` MASE · `amazon/chronos-bolt-base` (`205M`) `0.5622` CRPS / `0.8096` MASE / `29.084` MSIS · `amazon/chronos-bolt-small` (`47.7M`) `0.5767` CRPS / `0.8221` MASE / `32.601` MSIS.*
+
+---
+
+## 2. Historical / Superseded `v1` Releases
+
+Retained for reproducibility alongside their active upstream leaderboard submissions (`v2` recommended for new production deployments):
+
+| Model | Params | Official Norm CRPS (↓) | Official Norm MASE (↓) | Mean WQL (↓) | Mean MSIS (↓) | Upstream / Ledger |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| [**`Axiomorph-Chronos2-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-Chronos2-v1) | `119.5M` | `0.4761` *(-2.01%)* | `0.6923` *(-0.83%)* | `0.20129` | `18.781` | [Report](models/chronos2-v1.md) · [CSV](all_results.csv) · [`gift-eval#282`](https://github.com/SalesforceAIResearch/gift-eval/pull/282) |
+| [**`Axiomorph-Chronos2-99M-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-Chronos2-99M-v1) | `99.94M` | `0.4786` *(-1.40%)* | `0.6931` *(-0.67%)* | `0.20430` | `18.599` | [Report](models/chronos2-99m-v1.md) · [CSV](all_results_chronos2_99m.csv) · [`gift-eval#285`](https://github.com/SalesforceAIResearch/gift-eval/pull/285) |
+
+---
+
+## Verification, Provenance & Reproduction
+
+- **Zero Test-Data Contamination (`testdata_leakage: "No"`):** Every release uses only Salesforce's non-leaking [`Salesforce/GiftEvalPretrain`](https://huggingface.co/datasets/Salesforce/GiftEvalPretrain) corpus (and synthetic series where noted), with `0%` overlap across all 23 `Salesforce/GiftEval` test datasets.
+- **100% Independently Verifiable Drop-In Weights:** Standard `safetensors` checkpoints (`trust_remote_code=False`, zero custom kernels). One single global checkpoint is evaluated identically across all 97 configurations with zero per-dataset tuning.
+- **Standalone Evaluation Scripts:** [`evaluate_gifteval.py`](evaluate_gifteval.py) (`Chronos-2`), [`evaluate_gifteval_tirex2.py`](evaluate_gifteval_tirex2.py) (`TiRex-2`), and [`evaluate_gifteval_timesfm25.py`](evaluate_gifteval_timesfm25.py) (`TimesFM-2.5`).
+
+---
+
+## Acknowledgments
+
+- **NX-AI (`NX-AI/TiRex-2-gifteval-pretrain`)**, **Amazon Science (`amazon/chronos-2`, `amazon/chronos-bolt-base`, `amazon/chronos-bolt-small`)**, and **Google Research (`google/timesfm-2.5-200m-pytorch`)** for open Apache-2.0 foundation model architectures and base weights.
+- **Salesforce AI Research (`Salesforce/GiftEval` & `Salesforce/GiftEvalPretrain`)** for the standardized 97-configuration evaluation suite and non-leaking pretraining corpus.
+
+## Citation
+
+```bibtex
+@misc{axiomorph_timeseries_2026,
+  author    = {Melcher, Dan and {Axiomorph Research}},
+  title     = {{Axiomorph Research: Probabilistic Time-Series Foundation Model Releases Evaluated on GIFT-Eval}},
+  year      = {2026},
+  publisher = {GitHub},
+  url       = {https://github.com/axiomorph-research/benchmarks/tree/main/time-series},
+  license   = {Apache-2.0}
+}
+```
+
+## License
+
+Derived from `amazon/chronos-2`, `amazon/chronos-bolt-base`, `amazon/chronos-bolt-small`, `google/timesfm-2.5-200m-pytorch`, and `NX-AI/TiRex-2-gifteval-pretrain` under the **Apache License 2.0**.

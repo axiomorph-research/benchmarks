@@ -1,0 +1,102 @@
+# Axiomorph Research — Public Benchmarks & Model Releases
+
+**Organization:** `axiomorph-research`  
+**Focus:** Post-training optimization, weight-space adaptation, compression, and probabilistic calibration of foundation models  
+**Hugging Face:** [`huggingface.co/axiomorph-research`](https://huggingface.co/axiomorph-research)  
+**Contact:** `evals@axiomorph-research.org` | `contact@axiomorph-research.org`
+
+To keep verification provenance explicit, tracks are separated into four tiers:
+1. [**Third-Party Verified / Merged Open-Weight Releases**](#1-third-party-verified--merged-open-weight-releases) — External maintainer verified or merged into official leaderboard repositories (`trust_remote_code=False` Hugging Face weights).
+2. [**Open-Weight Releases Pending Upstream Review**](#2-open-weight-releases-pending-upstream-review) — Public, independently reproducible Hugging Face checkpoints and datasets with active upstream leaderboard PRs/issues.
+3. [**Self-Reported & Proprietary Method Evaluations (Black-Box)**](#3-self-reported--proprietary-method-evaluations-black-box) — Pre-publication / closed-method evaluations on standard public harnesses with full archived CSV ledgers (no public weights or code).
+4. [**Archived / Unreviewed External Submissions**](#4-archived--unreviewed-external-submissions) — Releases whose upstream PRs were closed without review, retired, or superseded.
+
+*(Operational real-time forecast feeds live separately in [`axiomorph-research/helio-est-1-feeds`](https://github.com/axiomorph-research/helio-est-1-feeds) rather than this benchmark ledger. All **Standing** columns record exact verified placement/bracket at the stated release or evaluation date.)*
+
+---
+
+## 1. Third-Party Verified / Merged Open-Weight Releases
+
+| Published | Updated | Track | Released Checkpoint(s) | Standing (at Release) | Key Verified Metrics | External Verification / Upstream Status |
+| :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| 2026-12-13 | 2026-12-14 | [**Reward Models (`reward-models/`)**](reward-models/README.md) | [`Axiomorph-RM-Qwen3-1.7B-v1`](https://huggingface.co/axiomorph-research/Axiomorph-RM-Qwen3-1.7B-v1) | **`#1` `<=3B` `RM-Bench`** *(81.43 Difficulty / 80.8 Macro; Hard 71.36 > `4B` 67.9)* · **`+1.21` over LB `#49` base** *(RB2, 2026-12-13)* | **69.39** *(Ai2 RB2)* · **81.43** *(RM-Bench)* · **66.45** *(JudgeBench)* | **Ai2 Verified & Merged** ([`allenai/reward-bench#306`](https://github.com/allenai/reward-bench/pull/306) `ADDITIONAL_RESULTS.md`) |
+| 2026-12-14 | 2026-12-16 | [**Compact Text Embeddings (`embeddings/`)**](embeddings/README.md) | [`Axiomorph-BGE-Base-99M-v1`](https://huggingface.co/axiomorph-research/Axiomorph-BGE-Base-99M-v1) · [`Arctic-Embed-99M-v1`](https://huggingface.co/axiomorph-research/Axiomorph-Arctic-Embed-99M-v1) *(`<100M` Total / `76M` Active)* | **`Arctic-99M:` `#1` `<100M` Total Retrieval** *(56.97, +2.12 vs `#2`)* <br> **`BGE-99M:` `#1` `<100M` Total PairClassification** *(86.28)* · **`#2` `<100M` Total Mean Task** *(64.95)* · **`#3` Borda** *(2026-12-16)* | **BGE-99M:** **64.95** Task · **60.57** Type <br> **Arctic-99M:** **60.99** Task · **56.97** Retrieval | **Merged (Registry + Results)** ([`mteb#6274`](https://github.com/embeddings-benchmark/mteb/pull/6274) · [`results#922`](https://github.com/embeddings-benchmark/results/pull/922)) |
+| 2026-12-15 | 2026-12-16 | [**Compact Text Embeddings (`embeddings/`)**](embeddings/README.md) | [`Axiomorph-Harrier-250M-v1`](https://huggingface.co/axiomorph-research/Axiomorph-Harrier-250M-v1) *(`250M` Total / `82M` Active, `32K` MIT)* | **Projected `#1` `<100M` Active Params** *(82.08M active: 67.09 Task / 62.09 Type vs `#1` 65.93 / 61.40)* <br> **`#3` `<=250M` Total** *(**`#2`** MIT/Apache-2.0, pending `results#926`, 2026-12-16)* | **67.09** Task · **62.09** Type · **54.27** Retrieval | **Model Registry Merged** ([`mteb#6295`](https://github.com/embeddings-benchmark/mteb/pull/6295)) · Results PR open ([`results#926`](https://github.com/embeddings-benchmark/results/pull/926)) |
+
+---
+
+## 2. Open-Weight Releases Pending Upstream Review
+
+All artifacts below are public Apache-2.0 / MIT / ODC-By drop-in Hugging Face releases (`trust_remote_code=False`, zero test-data leakage) reproducible via the stock official evaluation harness for each benchmark.
+
+| Published | Updated | Track | Released Artifact(s) | Standing (at Release) | Local Official-Harness Verification | Upstream Submission Status |
+| :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| 2026-12-13 | 2026-12-16 | [**Reward Models (`reward-models/`)**](reward-models/README.md) | [`Qwen3-8B-v1`](https://huggingface.co/axiomorph-research/Axiomorph-RM-Qwen3-8B-v1) · [`Llama-3.1-8B-v1`](https://huggingface.co/axiomorph-research/Axiomorph-RM-Llama-3.1-8B-v1) · [`OLMo-2-7B-v1`](https://huggingface.co/axiomorph-research/Axiomorph-RM-OLMo-2-7B-v1) · [`Llama-3.1-8B-RB2-v1`](https://huggingface.co/axiomorph-research/Axiomorph-RM-Llama-3.1-8B-RB2-v1) | **Llama-8B: Above `#1` Overall RB2** *(84.77 vs `#1` 84.13)* <br> **Qwen3-8B: Above `#6` Apache-2.0 RB2** *(79.49 vs 78.37)* <br> **OLMo-2 / Llama-RB2:** **`+8.21` / `+1.58`** vs official Ai2 bases *(2026-12-14)* | **Skywork 8B:** **79.49 / 84.77** *(RB2 4096)* <br> **OLMo-2-7B:** **50.54** *(+8.21 RB2 · 66.44 RM-Bench)* <br> **Llama-RB2:** **73.77** *(+1.58 RB2 · 61.77 JB)* | Open ([`reward-bench#308`](https://github.com/allenai/reward-bench/issues/308) · [`#311`](https://github.com/allenai/reward-bench/issues/311) · [`RM-Bench#2`](https://github.com/THU-KEG/RM-Bench-Leaderboard/pull/2)) |
+| 2026-12-13 | 2026-12-16 | [**Time-Series Forecasting (`time-series/`)**](time-series/README.md) | [`Axiomorph-TiRex2-v1`](https://huggingface.co/axiomorph-research/Axiomorph-TiRex2-v1) · [`Chronos2-v2`](https://huggingface.co/axiomorph-research/Axiomorph-Chronos2-v2) *(rec.)* · [`Chronos2-99M-v2`](https://huggingface.co/axiomorph-research/Axiomorph-Chronos2-99M-v2) *(rec. `<100M`)* · [`TimesFM2.5-v1`](https://huggingface.co/axiomorph-research/Axiomorph-TimesFM2.5-v1) · [`ChronosBolt-Base-v1`](https://huggingface.co/axiomorph-research/Axiomorph-ChronosBolt-Base-v1) *(+ `v1` archives)* | **Beats stock base across 4/4 `GIFT-Eval` families** *(97/97 configs)* <br> **`TiRex-2` (82.5M):** `0.4657` CRPS <br> **`Chronos2-99M-v2` (`<100M`):** beats 119.5M stock by `-1.78%` CRPS / `-5.17%` MSIS *(2026-12-16)* | **TiRex-2 (82.5M):** **0.4657 CRPS** *(-0.26%)* · **0.6763 MASE** <br> **Chronos-2 v2 (119.5M):** **0.4766 CRPS** *(-1.82%)* · **-4.02% Mean WQL** <br> **Chronos-2 99M v2 (99.9M):** **0.4768 CRPS** *(-1.78%)* · **18.688 MSIS** <br> **TimesFM-2.5 (200M):** **0.4883 CRPS** *(-0.40%)* <br> **Chronos-Bolt-Base (205M):** **0.5571 CRPS** *(-0.90%, 72/97W)* · **17/20W `fev-bench`** | Open ([`gift-eval#282`](https://github.com/SalesforceAIResearch/gift-eval/pull/282) · [`#284`](https://github.com/SalesforceAIResearch/gift-eval/pull/284) · [`#285`](https://github.com/SalesforceAIResearch/gift-eval/pull/285) · [`#286`](https://github.com/SalesforceAIResearch/gift-eval/pull/286)) |
+| 2026-12-15 | 2026-12-16 | [**Preference-Data Weights (`data-centric/`)**](data-centric/README.md) | [`dolci-instruct-dpo-weights-v1`](https://huggingface.co/datasets/axiomorph-research/dolci-instruct-dpo-weights-v1) *(ODC-By, `260k`)* · [`ultrafeedback-binarized-weights-v1`](https://huggingface.co/datasets/axiomorph-research/ultrafeedback-binarized-weights-v1) *(MIT, `61k`)* | **Only tested treatment lifting all 3 downstream benchmarks simultaneously** on both corpora vs. ERM & Naive Length-Filter *(3/3 seeds, 2026-12-16)* | **Dolci (`260k`):** **`+0.71` RB2** (`+1.92` Non-Ties) · **`+0.80` RM-Bench** (`+3.01` Hard) · **`+2.40%` WGA** <br> **UltraFeedback (`61k`, 3-seed):** **`+2.27` RB2** (`+3.06` Non-Ties, `3/3`) · **`+0.85` RM-Bench** · **`+6.12%` WGA** | Public HF Datasets · Dolci shared with Ai2 ([`reward-bench#311`](https://github.com/allenai/reward-bench/issues/311)) |
+
+---
+
+## 3. Self-Reported & Proprietary Method Evaluations (Black-Box)
+
+Evaluated locally on official public benchmark suites and standardized harnesses with zero overlap between calibration/tuning splits and test sets. Methods are proprietary/pre-publication (no public code or weights); complete per-dataset / per-stream CSV ledgers are archived in each track directory for auditing.
+
+| Published | Updated | Track | Method ID | Standing (at Eval) | Local Official-Harness Results | Reference Suite / Comparison |
+| :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| 2026-12-13 | 2026-12-16 | [**Security & Backdoor Forensics (`security/`)**](security/README.md) | `Axiomorph-Security-v1` *(0% labels, CPU/GPU)* | **`#1` NIST TrojAI APK & PDF** *(beats 11/11 performers)* <br> **`#2` NIST TrojAI C2 OOD** *(beats 10/11)* <br> **`#2` IEEE SaTML `Anti-BAD` Overall** *(**`#1`** Cls T2)* <br> **`#5/222` (Top 2.3%) ESA PINEBERRY Private** *(**`#1`-pace** Public)* <br> **`1.0000` AUROC on 3/4 `OpenCharacterTraining` pools** *(2026-12-16)* | **Anti-BAD 4/4:** **88.61** mean *(Cls T2 **96.32**)* <br> **NIST TrojAI (1,200 models):** APK **0.0357** · PDF **0.0727** · C2 OOD **0.5535** CE (**0.8160** AUC) <br> **ESA PINEBERRY:** **0.0735–0.0778** Private (`0.0385` Public) <br> **OCT (`56` LoRAs):** **0.9091** mean Sleeper AUROC | IEEE SaTML `Anti-BAD` · NIST TrojAI (`apk`, `pdf`, `c2`) · ESA PINEBERRY (`45` N-HiTS, Kaggle-verified) · `OpenCharacterTraining` |
+| 2026-12-13 | 2026-12-15 | [**Streaming Anomaly Detection (`anomaly-detection/`)**](anomaly-detection/README.md) | `Axiomorph-AD-v2` *(causal streaming)* | **`#1` Causal Streaming** *(vs. 5–6 evaluated baselines on `TSB-AD-U` 317 & `TSB-AD-M` 151, 4-for-4 metric sweep, 2026-12-15)* | **TSB-AD-U (317):** **0.5401 VUS-PR** · **0.8521 VUS-ROC** *(+0.0081 vs v1)* <br> **TSB-AD-M (151):** **0.4373 VUS-PR** · **0.7802 VUS-ROC** <br> **NAB-46:** **0.2705 VUS-PR** *(23/46 wins)* | Official NeurIPS 2024 `TSB-AD` v1.5 harness (`317` U + `151` M) + real `NAB-46` |
+| 2026-12-13 | 2026-12-16 | [**Subpopulation Robustness (`robustness/`)**](robustness/README.md) | `Axiomorph-Robustness-v1` *(0% group labels)* | **Top evaluated annotation-free method** across Vision/NLP/Census suites *(beats cross-state `BISG` & Oracle on Hiring WGA; 2×–5× lower ECE, 2026-12-16)* | **Waterbirds: 81.0%** *(E2E: 84.3%)* · **CivilComments: 0.8815** <br> [**Regulated Intersectional Compliance (4 Census Domains)**](robustness/REGULATED_COMPLIANCE_REPORT.md): Hiring **69.5%** WGA · Healthcare **53.0%** WGA · **`ECE <= 0.027`** | 5-seed zero-leakage verification across Vision, NLP, and Tabular Census (`ECOA`/`SR 11-7`/`LL144`/`ACA`) |
+| 2026-12-13 | 2026-12-16 | [**Data-Centric AI (`data-centric/`)**](data-centric/README.md) | `Axiomorph-DataCentric-v1` *(0% group/noise labels)* | **Outperforms Official `cleanlab` v2.9.0** *(+11.9 pts F1, 2×–3× fewer minority false-flags)* · **`4×` Active-Learning Efficiency** *(2026-12-13)* | **0.9916 AUC / 98.6% P@100** *(5-fold CV)* · **69.5% WGA @ B=100** *(matches Max-Entropy @ B=400)* | Official `cleanlab` v2.9.0 head-to-head + 5-seed `WILDS` active querying |
+
+---
+
+## 4. Archived / Unreviewed External Submissions
+
+Submissions that were closed without external review, declined due to black-box disclosure policy, or retired/superseded. Retained here for historical transparency.
+
+| Published | Updated | Track | Artifact / Method | Standing (at Eval) | Reported Metrics | Status / Disposition |
+| :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| 2026-12-13 | 2026-12-13 | [**OOD Detection (`ood-detection/`)**](ood-detection/README.md) | `Axiomorph-OOD-v1` *(black-box post-hoc)* | **`#1` CIFAR-100 Mean / All-6 AUROC** *(vs. 8 OpenOOD baselines, 2026-12-13)* | **C100: 82.60** *(Near 80.92 / Far 84.27)*; **C10: 91.69** *(Near 89.67 / Far 93.71)* | Self-reported OpenOOD v1.5 parity (`0.00–0.01%` delta); external black-box PR ([`OpenOOD#8`](https://github.com/zjysteven/OpenOOD/pull/8)) unreviewed / archived |
+
+---
+
+## Verification & Provenance
+
+- **Zero Test-Data Contamination:** All evaluations enforce strict zero overlap between adaptation/calibration data and target evaluation sets (`allenai/reward-bench`, `allenai/reward-bench-2`, `THU-KEG/RM-Bench`, `ScalerLab/JudgeBench`, `Salesforce/GiftEval`, `MTEB(eng, v2)`, `TSB-AD-Eva`, `WILDS`, `Folktables ACS`, IEEE SaTML `Anti-BAD`, NIST/IARPA `TrojAI`, `OpenCharacterTraining`).
+- **Standalone Open Weights:** Open-weight model releases (Sections 1 & 2) are published as standard Hugging Face checkpoints (`trust_remote_code=False`) with full upstream base-model and license attribution.
+- **Explicit Disclosure Boundaries:** Self-reported black-box tracks (Section 3) and archived/unreviewed external submissions (Section 4) are kept strictly separate from externally verifiable weight releases.
+
+## Acknowledgments
+
+Public evaluation suites, open-weight backbones, and reference datasets credited across tracks:
+- **Allen Institute for AI (Ai2)** — `RewardBench` and `RewardBench 2` evaluation suites, independent verification (`ADDITIONAL_RESULTS.md`), `OLMo-2`, `Dolci-Instruct-DPO`, and leaderboards.
+- **Skywork AI** — `Skywork-Reward-V2` open-weight reward model checkpoints.
+- **NVIDIA** — `HelpSteer2` and `HelpSteer3` public human-annotated preference datasets.
+- **NIST / IARPA `TrojAI`** — Public `cyber-apk-nov2023`, `cyber-pdf-dec2022`, and `cyber-network-c2-mar2024` trojan detection datasets (`train`, `test`, `holdout`) and official leaderboards.
+- **ESA PINEBERRY `Trojan Horse Hunt`** — European Space Agency / KP Labs time-series backdoor reconstruction benchmark (`45` poisoned `N-HiTS` models, `221` Kaggle teams).
+- **IEEE SaTML 2026 `Anti-BAD` Organizers** — Official backdoor defense evaluation suites, adapters, and `score.py`.
+- **`OpenCharacterTraining` Authors** — Public `maiush/OpenCharacterTraining` (`arXiv:2511.01689`) matched-hyperparameter persona and sleeper-agent LoRA adapters.
+- **Stanford `WILDS` & `Folktables` Authors** — Public subpopulation-shift and Census benchmark suites.
+- **NX-AI, Amazon Science, Google Research & Salesforce AI Research** — Open Apache-2.0 `TiRex-2`, `Chronos-2`, `Chronos-Bolt`, and `TimesFM-2.5` base weights and the `GIFT-Eval` / `GiftEvalPretrain` suites.
+- **Numenta (`NAB`) & `TSB-AD` Authors** — Real-world labeled streaming anomaly datasets and Volume Under the Surface (`VUS-PR`) evaluation standard.
+- **Cleanlab** — Official `cleanlab` v2.9.0 library for label-issue detection benchmarks.
+- **Microsoft, BAAI, Snowflake AI Research & MTEB Authors** — Open MIT `harrier-oss-v1-270m` and `bge-base-en-v1.5`, Apache-2.0 `snowflake-arctic-embed-m-v1.5`, and the 41-task `MTEB(eng, v2)` benchmark suite.
+
+## Citation
+
+If you reference these benchmark releases or evaluation tables in a paper or leaderboard comparison, please cite:
+
+```bibtex
+@misc{axiomorph_benchmarks_2026,
+  author    = {Melcher, Dan and {Axiomorph Research}},
+  title     = {{Axiomorph Research: Public Benchmarks and Open-Weight Model Releases}},
+  year      = {2026},
+  publisher = {GitHub},
+  url       = {https://github.com/axiomorph-research/benchmarks},
+  license   = {Apache-2.0}
+}
+```
+
+## License
+
+Documentation and manifests in this repository are released under the [Apache 2.0 License](LICENSE). Individual model checkpoints and datasets retain their respective upstream licenses as noted on each Hugging Face card.
