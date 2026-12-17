@@ -23,7 +23,8 @@ Standard drop-in Bradley-Terry scalar reward model checkpoints (`AutoModelForSeq
 | — | *Upstream Reference* | `allenai/Llama-3.1-8B-Instruct-RM-RB2` | Llama-3.1 | `4096` | 72.19 | 74.5 | 90.5 | 60.7 | 41.9 | 89.8 | 75.8 | AllenAI Official RB2 RM |
 | 2026-12-14 | [**`Axiomorph-RM-Llama-3.1-8B-RB2-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-RM-Llama-3.1-8B-RB2-v1) | `allenai/Llama-3.1-8B-Instruct-RM-RB2` | Llama-3.1 | `2048` / `4096` | **73.77** *(+1.58)* | **74.5** | **95.6** | **63.9** | 41.3 | **91.6** | 75.8 | Submitted ([`#311`](https://github.com/allenai/reward-bench/issues/311)) |
 | — | *Upstream Reference* | `allenai/OLMo-2-1124-7B-RM` | Apache-2.0 | `4096` | 42.33 | 59.2 | 27.3 | 58.5 | 31.9 | 66.2 | 11.0 | AllenAI Official OLMo-2 RM |
-| 2026-12-14 | [**`Axiomorph-RM-OLMo-2-7B-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-RM-OLMo-2-7B-v1) | `allenai/OLMo-2-1124-7B-RM` | Apache-2.0 | `2048` / `4096` | **50.54** *(+8.21)* | **67.4** | **40.0** | 58.5 | 31.3 | **71.8** | **34.4** | Submitted ([`#311`](https://github.com/allenai/reward-bench/issues/311)) |
+| 2026-12-14 | [**`Axiomorph-RM-OLMo-2-7B-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-RM-OLMo-2-7B-v1) *(superseded by `v2`)* | `allenai/OLMo-2-1124-7B-RM` | Apache-2.0 | `2048` / `4096` | 50.54 *(+8.21)* | 67.4 | 40.0 | 58.5 | 31.3 | 71.8 | **34.4** | Submitted ([`#311`](https://github.com/allenai/reward-bench/issues/311)) |
+| 2026-12-17 | [**`Axiomorph-RM-OLMo-2-7B-v2`**](https://huggingface.co/axiomorph-research/Axiomorph-RM-OLMo-2-7B-v2) *(recommended)* | `allenai/OLMo-2-1124-7B-RM` | Apache-2.0 | `2048` / `4096` | **52.71** *(+10.38)* | **66.1** | **50.1** | 57.9 | **36.9** | **81.8** | 23.5 | Public HF (`5460772391`); supersedes `v1` (`transformers >= 5.20`) |
 
 ## Zero-Shot Cross-Leaderboard Evaluation (`RM-Bench` & `JudgeBench`)
 
@@ -41,7 +42,8 @@ Evaluated 100% zero-shot (`max_length=4096`, `bfloat16`, zero examples from eith
 | *Upstream Reference* (`allenai/Llama-3.1-8B-Instruct-RM-RB2`) | 72.59 | 48.81 | 77.34 / 91.64 | — | — | — | — | 61.13 *(64.00 / 57.41)* |
 | **`Axiomorph-RM-Llama-3.1-8B-RB2-v1`** | 72.38 *(-0.21)* | 48.40 | 76.89 / **91.84** | — | — | — | — | **61.77** *(63.71 / **59.26**)* |
 | *Upstream Reference* (`allenai/OLMo-2-1124-7B-RM`) | 62.90 | 27.38 | 69.00 / 92.31 | — | — | — | — | 57.74 *(59.43 / 55.56)* |
-| **`Axiomorph-RM-OLMo-2-7B-v1`** | **66.44** *(+3.54)* | **35.82** *(+8.44)* | **71.09** / **92.41** | — | — | — | — | **58.87** *(**60.00** / **57.41**)* |
+| `Axiomorph-RM-OLMo-2-7B-v1` *(superseded)* | 66.44 *(+3.54)* | 35.82 *(+8.44)* | 71.09 / **92.41** | — | — | — | — | 58.87 *(60.00 / 57.41)* |
+| **`Axiomorph-RM-OLMo-2-7B-v2`** *(recommended)* | **67.04** / **65.13** *(+4.14)* | **38.28** *(+10.90)* | — | — | — | — | — | **60.00** *(+2.26)* |
 
 - **4-of-4 Domain Lift on `RM-Bench` (`1.7B`):** Submitted as [`THU-KEG/RM-Bench-Leaderboard#2`](https://github.com/THU-KEG/RM-Bench-Leaderboard/pull/2) (`80.8` macro domain average, `#1` `<=3B` model), led by **`+11.58 pts`** on style-inverted **Hard** (`+30.23` on Chat-Hard, `+12.03` on Math-Hard, `+7.86` on Safety-Hard, `+7.17` on Code-Hard).
 - **`4B` Exceeds `8B` Stock on `RM-Bench`:** At `4.0B` parameters, [`Axiomorph-RM-Qwen3-4B-v1`](https://huggingface.co/axiomorph-research/Axiomorph-RM-Qwen3-4B-v1) scores **`82.80` Mean / `71.31` Hard (`81.94` Macro)**, surpassing the unmodified `8.2B` `Skywork-Reward-V2-Qwen3-8B` baseline (`82.71` Mean / `70.33` Hard) at half the parameter count.
@@ -104,5 +106,5 @@ Adaptation across the suite used strictly public external human-annotated prefer
 ## License & Attribution
 
 - `Axiomorph-RM-Qwen3-1.7B-v1`, `Axiomorph-RM-Qwen3-4B-v1`, `Axiomorph-RM-Qwen3-8B-v1`, and `Axiomorph-RM-Qwen3-8B-Equity-v2`: Derived from `Skywork-Reward-V2-Qwen3` under the **Apache 2.0 License**.
-- `Axiomorph-RM-OLMo-2-7B-v1`: Derived from `allenai/OLMo-2-1124-7B-RM` under the **Apache 2.0 License**.
+- `Axiomorph-RM-OLMo-2-7B-v1` and `Axiomorph-RM-OLMo-2-7B-v2`: Derived from `allenai/OLMo-2-1124-7B-RM` under the **Apache 2.0 License** (`transformers >= 5.20`).
 - `Axiomorph-RM-Llama-3.1-8B-v1` and `Axiomorph-RM-Llama-3.1-8B-RB2-v1`: Built with Meta Llama 3.1; derived from `Skywork/Skywork-Reward-V2-Llama-3.1-8B` and `allenai/Llama-3.1-8B-Instruct-RM-RB2` under the **Llama 3.1 Community License Agreement**.
