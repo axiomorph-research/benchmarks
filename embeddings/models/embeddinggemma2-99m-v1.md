@@ -6,6 +6,7 @@
 **Weights:** [`axiomorph-research/Axiomorph-EmbeddingGemma2-99M-v1`](https://huggingface.co/axiomorph-research/Axiomorph-EmbeddingGemma2-99M-v1) *(Apache-2.0, `99.04M` active text / `233.25M` text total / `706.62M` full multimodal with intact vision and audio towers, `768-d` Matryoshka, `8,192` max tokens, `bfloat16` `safetensors`, `trust_remote_code=False`, rev `be112168ac`)*  
 **Base Model:** [`google/embeddinggemma-2`](https://huggingface.co/google/embeddinggemma-2) *(Apache-2.0, `136.78M` active text / `271.00M` text total)*  
 **Full 41-Task Ledger:** [`mteb_eng_v2_embeddinggemma2_99m_v1_summary.json`](../mteb_eng_v2_embeddinggemma2_99m_v1_summary.json)  
+**Upstream MTEB PRs:** [`embeddings-benchmark/mteb#6368`](https://github.com/embeddings-benchmark/mteb/pull/6368) · [`embeddings-benchmark/results#932`](https://github.com/embeddings-benchmark/results/pull/932)  
 **Contact:** `evals@axiomorph-research.org`
 
 ## Official 41/41 `MTEB(eng, v2)` Category Breakdown (`mteb 2.28.6`, `bfloat16`, `8,192` Context)
