@@ -13,6 +13,8 @@ Standard drop-in Bradley-Terry scalar reward model checkpoints (`AutoModelForSeq
 | — | *Upstream Reference* | `Skywork/Skywork-Reward-V2-Qwen3-1.7B` | Apache-2.0 | `2048` | 67.94 | 66.3 | 88.5 | 72.1 | 43.8 | 88.7 | 48.3 | Official LB #49 *(68.18)* |
 | 2026-12-13 | [**`Axiomorph-RM-Qwen3-1.7B-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-RM-Qwen3-1.7B-v1) *(Local)* | `Skywork/Skywork-Reward-V2-Qwen3-1.7B` | Apache-2.0 | `2048` | **68.82** | **70.5** | **92.5** | 69.4 | 40.6 | **92.7** | 47.1 | Cold-reload parity (`8889fad`) |
 | 2026-12-13 | [**`Axiomorph-RM-Qwen3-1.7B-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-RM-Qwen3-1.7B-v1) *(**Ai2 Verified**)* | `Skywork/Skywork-Reward-V2-Qwen3-1.7B` | Apache-2.0 | `2048` | **69.39** | **71.26** | **92.32** | 69.95 | 41.25 | **92.44** | **49.13** | **Verified by Ai2** ([`ADDITIONAL_RESULTS.md` #306](https://github.com/allenai/reward-bench/pull/306), [`#305`](https://github.com/allenai/reward-bench/issues/305)) |
+| — | *Upstream Reference* | `Skywork/Skywork-Reward-V2-Qwen3-4B` | Apache-2.0 | `2048` / `4096` | 75.05 / 75.05 | 76.8 / 76.8 | 96.4 / 96.4 | 73.2 / 73.2 | 45.6 / 45.6 | 92.0 / 92.0 | 66.3 / 66.3 | `<5B` Apache-2.0 Reference |
+| 2026-12-17 | [**`Axiomorph-RM-Qwen3-4B-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-RM-Qwen3-4B-v1) | `Skywork/Skywork-Reward-V2-Qwen3-4B` | Apache-2.0 | `2048` / `4096` | **76.32** / **76.32** *(+1.27)* | **79.0** / **79.0** | 96.2 / 96.2 | **75.4** / **75.4** | **48.1** / **48.1** | **94.0** / **94.0** | 65.3 / 65.3 | Public HF (`7d92bb5`) · `<5B` Apache-2.0 |
 | — | *Upstream Reference* | `Skywork/Skywork-Reward-V2-Qwen3-8B` | Apache-2.0 | `2048` / `4096` | 77.50 / 77.67 | 79.4 / 79.8 | 96.4 / 96.4 | 75.4 / 75.4 | 47.5 / 47.5 | 94.2 / 94.0 | 72.1 / 72.9 | Official LB #6 *(78.37)* |
 | 2026-12-13 | [**`Axiomorph-RM-Qwen3-8B-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-RM-Qwen3-8B-v1) | `Skywork/Skywork-Reward-V2-Qwen3-8B` | Apache-2.0 | `2048` / `4096` | **79.33** / **79.49** | **82.9** / **82.5** | **97.8** / **97.8** | 74.9 / 75.4 | **50.0** / **50.6** | **96.0** / **96.2** | **74.4** / **74.4** | Submitted ([`#308`](https://github.com/allenai/reward-bench/issues/308)) |
 | — | *Upstream Reference* | `Skywork/Skywork-Reward-V2-Llama-3.1-8B` | Llama-3.1 | `2048` / `4096` | 82.33 / 83.58 | 83.6 / 84.2 | 98.4 / 98.4 | 76.0 / 77.6 | 61.3 / 64.4 | 95.6 / 96.4 | 79.2 / 80.5 | Official LB #1 *(84.13)* |
@@ -30,6 +32,8 @@ Evaluated 100% zero-shot (`max_length=4096`, `bfloat16`, zero examples from eith
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | *Upstream Reference* (`Skywork-V2-Qwen3-1.7B`) | 78.77 / 76.8 | 59.78 | 83.45 / 93.09 | 70.28 *(30.75)* | 71.98 *(55.26)* | 71.88 *(48.90)* | 93.05 *(83.67)* | 66.29 *(70.57 / 60.74)* |
 | **`Axiomorph-RM-Qwen3-1.7B-v1`** | **81.43** / **80.8** *(+2.65 / +4.0)* | **71.36** *(+11.58)* | **83.60** / 89.32 | **81.31** *(**60.98**)* | **73.44** *(**62.43**)* | **73.75** *(**60.93**)* | **94.81** *(**91.53**)* | **66.45** *(69.71 / **62.22**)* |
+| *Upstream Reference* (`Skywork-V2-Qwen3-4B`) | 81.58 / 80.3 | 67.92 | 84.68 / 92.14 | 77.52 | 74.03 | 73.96 | 95.82 | 64.03 *(68.86 / 57.78)* |
+| **`Axiomorph-RM-Qwen3-4B-v1`** | **82.80** / **81.9** *(+1.22 / +1.6)* | **71.31** *(+3.39)* | **85.23** / 91.86 | **81.91** | 73.88 | **75.34** | **96.62** | 62.90 *(67.71 / 56.67)* |
 | *Upstream Reference* (`Skywork-V2-Qwen3-8B`) | 82.71 | 70.33 | 85.93 / 91.86 | 80.96 *(53.23)* | 74.32 *(64.47)* | 75.38 *(59.17)* | 96.35 *(91.76)* | 66.77 *(71.43 / 60.74)* |
 | **`Axiomorph-RM-Qwen3-8B-v1`** | 81.76 | 68.90 | 84.33 / **92.05** | **82.43** *(**59.35**)* | 72.51 *(56.92)* | 73.28 *(55.66)* | **96.76** *(**93.36**)* | **67.74** *(**72.29** / **61.85**)* |
 | *Upstream Reference* (`allenai/Llama-3.1-8B-Instruct-RM-RB2`) | 72.59 | 48.81 | 77.34 / 91.64 | — | — | — | — | 61.13 *(64.00 / 57.41)* |
@@ -38,6 +42,7 @@ Evaluated 100% zero-shot (`max_length=4096`, `bfloat16`, zero examples from eith
 | **`Axiomorph-RM-OLMo-2-7B-v1`** | **66.44** *(+3.54)* | **35.82** *(+8.44)* | **71.09** / **92.41** | — | — | — | — | **58.87** *(**60.00** / **57.41**)* |
 
 - **4-of-4 Domain Lift on `RM-Bench` (`1.7B`):** Submitted as [`THU-KEG/RM-Bench-Leaderboard#2`](https://github.com/THU-KEG/RM-Bench-Leaderboard/pull/2) (`80.8` macro domain average, `#1` `<3B` model), led by **`+11.58 pts`** on style-inverted **Hard** (`+30.23` on Chat-Hard, `+12.03` on Math-Hard, `+7.86` on Safety-Hard, `+7.17` on Code-Hard).
+- **Cross-Size Efficiency Highlight (`4B` > stock `8B` on `RM-Bench`):** At `4.0B` parameters, `Axiomorph-RM-Qwen3-4B-v1` (`82.80` Overall / `71.31` Hard / `81.94` Macro) surpasses unmodified `8.2B` `Skywork-Reward-V2-Qwen3-8B` (`82.71` Overall / `70.33` Hard) at half the parameter count.
 - **Exact Harness Parity:** The same local evaluation harness reproduces `Skywork-Reward-V2-Llama-3.1-8B`'s published official `RM-Bench` leaderboard scores to within `0.01–0.07` points (`92.87%` vs. `92.8%`).
 
 ## Reproducing Evaluation
@@ -68,7 +73,7 @@ model = AutoModelForSequenceClassification.from_pretrained(
 
 ## Verification & Provenance
 
-Adaptation for all five checkpoints used strictly public external human-annotated preference data (`nvidia/HelpSteer2` and `nvidia/HelpSteer3`), with zero overlap with `allenai/reward-bench`, `allenai/reward-bench-2`, `THU-KEG/RM-Bench`, or `ScalerLab/JudgeBench`.
+Adaptation for all released checkpoints used strictly public external human-annotated preference data (`nvidia/HelpSteer2`, `nvidia/HelpSteer3`, and `allenai/Dolci-Instruct-DPO` for `Qwen3-4B-v1`), with zero overlap with `allenai/reward-bench`, `allenai/reward-bench-2`, `THU-KEG/RM-Bench`, or `ScalerLab/JudgeBench`.
 
 ## Citation
 
@@ -85,6 +90,6 @@ Adaptation for all five checkpoints used strictly public external human-annotate
 
 ## License & Attribution
 
-- `Axiomorph-RM-Qwen3-1.7B-v1` and `Axiomorph-RM-Qwen3-8B-v1`: Derived from `Skywork-Reward-V2-Qwen3` under the **Apache 2.0 License**.
+- `Axiomorph-RM-Qwen3-1.7B-v1`, `Axiomorph-RM-Qwen3-4B-v1`, and `Axiomorph-RM-Qwen3-8B-v1`: Derived from `Skywork-Reward-V2-Qwen3` under the **Apache 2.0 License**.
 - `Axiomorph-RM-OLMo-2-7B-v1`: Derived from `allenai/OLMo-2-1124-7B-RM` under the **Apache 2.0 License**.
 - `Axiomorph-RM-Llama-3.1-8B-v1` and `Axiomorph-RM-Llama-3.1-8B-RB2-v1`: Built with Meta Llama 3.1; derived from `Skywork/Skywork-Reward-V2-Llama-3.1-8B` and `allenai/Llama-3.1-8B-Instruct-RM-RB2` under the **Llama 3.1 Community License Agreement**.
