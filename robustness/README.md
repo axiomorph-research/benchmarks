@@ -2,7 +2,7 @@
 
 - **Organization:** [Axiomorph Research](https://github.com/axiomorph-research)
 - **Domain:** Annotation-Free Subpopulation Robustness & Probability Calibration (Vision, NLP, Tabular)
-- **Status:** Active (5-Seed Verified across `WILDS Waterbirds`, `WILDS CivilComments`, and `Folktables ACS`; includes standalone [**Regulated Compliance Intersectional Report**](REGULATED_COMPLIANCE_REPORT.md))
+- **Status:** Active (5-Seed Verified across `WILDS Waterbirds`, `WILDS CivilComments`, and `Folktables ACS`)
 - **Contact:** `evals@axiomorph-research.org`
 
 > **Protocol Guarantee:** All Axiomorph evaluations reported below are **100% annotation-free with respect to subgroup/demographic labels** — zero protected-attribute or group labels are used in training, auditing, hyperparameter selection, or calibration. Group-labeled baselines (`Group DRO`, `SUBG`, `DFR`) are included strictly as oracle reference ceilings.
@@ -92,14 +92,6 @@ Evaluated with the exact same 100% annotation-free validation protocol (`0%` gro
 | Static JTT (Literature `20×` Row-Dup) | `0.62s` | `0.56s` | `2.09s` | `6.63s` | `5.11×` |
 | CVaR DRO (4 Outer Rounds) | `2.07s` | `1.24s` | `4.83s` | `16.88s` | `13.02×` |
 | *Group DRO (Oracle, 6 Outer Rounds)* | `1.56s` | `2.72s` | `8.21s` | `21.92s` | `16.90×` |
-
-### Intersectional Regulated Compliance Audit (`8` Hidden `Race × Sex` Groups, `0%` Protected Labels)
-
-For AI ethics reviewers and model risk management teams (`ECOA / SR 11-7`, `NYC Local Law 144`, `Colorado AI Act`, `ACA Section 1557`), our full 5-seed intersectional evaluation across four regulated U.S. Census domains (`ACSIncome` CA & TX, `ACSEmployment` CA, `ACSPublicCoverage` CA) — including head-to-head comparisons against cross-state demographic proxy imputation (`BISG`) and intersectional `Group DRO (Oracle)` — is published as a standalone dossier:
-
-- **Full Report:** [**`REGULATED_COMPLIANCE_REPORT.md`**](REGULATED_COMPLIANCE_REPORT.md)
-- **Archived Ledgers:** [`regulated_compliance_intersectional_5seed.csv`](regulated_compliance_intersectional_5seed.csv) · [`regulated_compliance_intersectional_5seed.json`](regulated_compliance_intersectional_5seed.json) · [`SHA256SUMS.txt`](SHA256SUMS.txt)
-- **Highlights:** Beats `Base ERM`, `Static JTT`, and `CVaR DRO` `4/4` on intersectional WGA (`+4.3` to `+21.2 pts`), surpasses cross-state `BISG` on both Hiring (`69.53%` vs. `69.27%`, beating Oracle `66.86%`) and Healthcare (`52.95%` vs. `51.09%`, Min-Group TPR `57.22%` vs. `51.23%`), while holding global `ECE <= 0.0273` (`2×–5×` lower than `BISG`/Oracle) and cutting worst-subgroup `ECE` by `30–45%` relative to proxy-imputed and CVaR fairness baselines (remaining within `0.001–0.015` of `Base ERM`).
 
 ---
 
