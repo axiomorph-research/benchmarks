@@ -5,7 +5,7 @@
 **Benchmark Hub:** [`axiomorph-research/benchmarks`](https://github.com/axiomorph-research/benchmarks)  
 **Contact:** `evals@axiomorph-research.org`
 
-Standard drop-in dense `SentenceTransformer` checkpoints (`safetensors`, `trust_remote_code=False`, zero custom kernels, `0%` MTEB data overlap) verified across all **41 official `MTEB(eng, v2)` tasks**. Click any model's **Report** link for full 7-category breakdowns, per-task ledgers, and reproduction code.
+Standard drop-in dense `SentenceTransformer` checkpoints (`safetensors`, `trust_remote_code=False`, zero custom kernels, no additional MTEB benchmark data beyond each base model's declared training datasets) verified across all **41 official `MTEB(eng, v2)` tasks**. Click any model's **Report** link for full 7-category breakdowns, per-task ledgers, and reproduction code.
 
 ---
 
@@ -13,7 +13,7 @@ Standard drop-in dense `SentenceTransformer` checkpoints (`safetensors`, `trust_
 
 | Model | Base Family | Total / Active Params | Context | Mean (Task) | Mean (Type) | Retrieval (10) | Upstream MTEB Status & Report |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| [**`Axiomorph-Harrier-250M-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-Harrier-250M-v1) *(MIT)* | `microsoft/harrier-oss-v1-270m` | `249.85M` / **`82.08M`** | `32K` | **`67.09`** | **`62.09`** | **`54.27`** | [Report](models/harrier-250m-v1.md) · [JSON](mteb_eng_v2_harrier250m_summary.json) · [`mteb#6295`](https://github.com/embeddings-benchmark/mteb/pull/6295) *(merged)* · [`results#926`](https://github.com/embeddings-benchmark/results/pull/926) *(open)* |
+| [**`Axiomorph-Harrier-250M-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-Harrier-250M-v1) *(MIT)* | `microsoft/harrier-oss-v1-270m` | `249.85M` / **`82.08M`** | `32K` | **`67.09`** | **`62.09`** | **`54.27`** | [Report](models/harrier-250m-v1.md) · [JSON](mteb_eng_v2_harrier250m_summary.json) · [`mteb#6295`](https://github.com/embeddings-benchmark/mteb/pull/6295) + [`results#926`](https://github.com/embeddings-benchmark/results/pull/926) *(**both merged**)* |
 | [**`Axiomorph-EmbeddingGemma2-99M-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-EmbeddingGemma2-99M-v1) *(Apache-2.0, Multimodal)* | `google/embeddinggemma-2` | `233.25M` / **`99.04M`** | `8K` | **`65.53`** | **`61.45`** | `50.45` | [Report](models/embeddinggemma2-99m-v1.md) · [JSON](mteb_eng_v2_embeddinggemma2_99m_v1_summary.json) · `MIEB-5 67.88` · `SyntheticText2SQL 62.27` · [`mteb#6368`](https://github.com/embeddings-benchmark/mteb/pull/6368) · [`results#932`](https://github.com/embeddings-benchmark/results/pull/932) |
 | [**`Axiomorph-BGE-Base-99M-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-BGE-Base-99M-v1) *(MIT)* | `BAAI/bge-base-en-v1.5` | **`99.15M`** / `75.71M` | `512` | **`64.95`** | **`60.57`** | `53.78` | [Report](models/bge-base-99m-v1.md) · [JSON](mteb_eng_v2_sub100m_summary.json) · [`mteb#6274`](https://github.com/embeddings-benchmark/mteb/pull/6274) + [`results#922`](https://github.com/embeddings-benchmark/results/pull/922) *(**both merged**)* |
 | [**`Axiomorph-Arctic-Embed-99M-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-Arctic-Embed-99M-v1) *(Apache-2.0)* | `Snowflake/snowflake-arctic-embed-m-v1.5` | **`99.15M`** / `75.71M` | `512` | **`60.99`** | **`56.86`** | **`56.97`** | [Report](models/arctic-embed-99m-v1.md) · [JSON](mteb_eng_v2_sub100m_summary.json) · [`mteb#6274`](https://github.com/embeddings-benchmark/mteb/pull/6274) + [`results#922`](https://github.com/embeddings-benchmark/results/pull/922) *(**both merged**)* |
@@ -24,7 +24,7 @@ Standard drop-in dense `SentenceTransformer` checkpoints (`safetensors`, `trust_
 
 ## Verification, Provenance & Reproduction
 
-- **Strict Benchmark Separation (`0%` MTEB Overlap):** All calibration and reference data drawn strictly from public non-MTEB corpora (`WikiText-2`, `MultiNLI`, `AI2-ARC`, `BoolQ` train splits) with zero overlap with any `MTEB(eng, v2)` task, query, corpus, or training split.
+- **Strict Adaptation Separation:** All adaptation/calibration data is drawn strictly from public non-MTEB corpora (`WikiText-2`, `MultiNLI`, `AI2-ARC`, `BoolQ` train splits); inherited upstream base-model training datasets are transparently declared in each model's `ModelMeta`.
 - **100% Independently Verifiable Drop-In Checkpoints:** Standard Hugging Face `SentenceTransformer` `safetensors` (`trust_remote_code=False`), reproducible verbatim with official `mteb.evaluate(...)` at full native context length.
 
 ```python
