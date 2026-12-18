@@ -2,8 +2,8 @@
 
 - **Organization:** [Axiomorph Research](https://github.com/axiomorph-research)
 - **Domain:** Preference-Corpus Quality Weighting, Bias-Resilient Label-Error Detection (`cleanlab` v2.9.0 Head-to-Head), and Zero-Label Active Querying
-- **Status:** Active (`allenai/Dolci-Instruct-DPO` `259,922`-row & `HuggingFaceH4/ultrafeedback_binarized` `61,135`-row public weight indices; 5-Seed Verified across `WILDS Waterbirds`, `WILDS CivilComments`, and `Folktables ACS`)
-- **Contact:** `evals@axiomorph-research.org`
+- **Status:** Active (`allenai/Dolci-Instruct-DPO` `259,922`-row, `HuggingFaceH4/ultrafeedback_binarized` `61,135`-row, & `lmarena-ai/arena-human-preference-55k` `57,477`-row public weight indices; 5-Seed Verified across `WILDS Waterbirds`, `WILDS CivilComments`, and `Folktables ACS`)
+- **Contact:** `feedback@axiomorph-research.org` | `evals@axiomorph-research.org`
 
 > **Protocol Guarantee:** All preference-weighting, label-cleansing, and active-learning evaluations operate with **zero subgroup/demographic annotations**, **zero ground-truth corruption labels**, and **zero overlap** with downstream evaluation sets. Comparisons against `cleanlab` use the official installed `cleanlab` v2.9.0 Python library (`get_label_quality_scores` and `find_label_issues`).
 
@@ -38,6 +38,21 @@
 | `Naive Length-Filter (-30%)` *(seed 42)* | `48.22` | `51.31` | `56.83` (`-8.2`) | `62.27` (`55.12`) | `63.95%` (`63.50%`) |
 
 - **Blind Quality Alignment:** Without inspecting upstream score columns, `Axiomorph` concentrates its lowest weight tier **`4.1×`** more heavily on near-tie pairs (`score_gap <= 0.5`: `14.91%` vs. `3.60%` on clear-margin pairs).
+
+---
+
+## 1C. Preference-Corpus Quality Weighting (`lmarena-ai/arena-human-preference-55k`, `57,477` Rows)
+
+- **Public Dataset:** [`axiomorph-research/arena-human-preference-55k-weights-v1`](https://huggingface.co/datasets/axiomorph-research/arena-human-preference-55k-weights-v1) (`Apache-2.0`, `1:1` row-aligned CSV: `orig_idx, id, recommended_weight`; `39,716` decisive human votes + `17,761` upstream ties at `0.00`, zero redistributed prompt/response text)
+- **Validation Protocol:** Strictly disjoint unseen-`10,000` decisive crowd human pair `Qwen/Qwen3-1.7B` LoRA reward-model verification across **3 independent random seeds (`42, 43, 44`)**, `0%` access to upstream `model_a`/`model_b` metadata and `0%` downstream benchmark overlap, evaluated on held-out crowd `Arena_Val` (`2,000` unseen votes, split by shorter- vs. longer-chosen), official `RewardBench 2` (`process_single_model` Ties), and `RM-Bench`:
+
+| Training Arm (Disjoint Unseen `10,000` Pairs, 3 Seeds) | `Arena_Val` All | `Arena_Val` WGA *(Short / Long)* | `RewardBench 2` Overall | `RB2` Non-Ties | `RB2` Math | `RB2` Focus | `RB2` Ties | `RB2` Safety | `RM-Bench` Mean (`Hard` / `Easy`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Axiomorph v1` Weights (Ours)** | `67.68% ± 0.37%` | **`56.15% ± 1.62%`** (`56.2%` / `75.5%`) | `42.95 ± 0.29` (`+3.18` vs ERM) | `44.19 ± 0.32` (`+3.15` vs ERM) | **`61.93 ± 1.69`** (`#1`) | `64.51 ± 0.76` (`+8.41` vs ERM) | **`36.80 ± 1.48`** (`#1`) | `15.93 ± 0.56` | `54.08 ± 0.38` (`31.25` / `75.71`) |
+| `Full ERM` (Unweighted) | **`68.25% ± 0.52%`** | `51.06% ± 0.77%` (`51.1%` / `79.8%`) | `39.77 ± 0.71` | `41.04 ± 1.25` | `57.56 ± 2.46` | `56.10 ± 3.71` | `33.43 ± 2.01` | `18.74 ± 1.52` | `53.74 ± 0.16` (`24.68` / `81.86`) |
+| `Naive Length-Filter (-30%)` | `55.93% ± 0.29%` | `43.65% ± 0.79%` (`74.2%` / `43.7%`) | **`43.94 ± 1.82`** | **`47.26 ± 1.85`** | `58.65 ± 2.73` | **`69.90 ± 4.72`** | `27.35 ± 2.47` | **`27.56 ± 1.55`** | **`58.40 ± 0.58`** (`57.08` / `56.18`) |
+
+- **Key Result & Trade-Offs:** Across `3/3` seeds, `Axiomorph v1` sweeps `Full ERM` on `RB2` Overall (`+3.18`, `2.4×` tighter std), `RB2` Non-Ties (`+3.15`, `3.9×` tighter std), `RB2` Math (`+4.37`, `#1`), `RB2` Focus (`+8.41`), `RB2` Ties (`+3.37`, `#1`), `RM-Bench` Hard (`+6.57`), and real-human `Arena_Val` WGA (`+5.09%`), with modest trade-offs on raw `Arena_Val` All (`-0.57%`) and `RB2` Safety (`15.93` vs. `18.74`). By contrast, `Naive Length-Filter (-30%)` induces an anti-length heuristic that inflates length-inverted `RM-Bench` Hard (`57.08`) while collapsing real-human `Arena_Val` by **`-12.32%`** (`55.93%`, longer-preferred human votes dropping below random guessing at `43.65%`), collapsing `RM-Bench` Easy (`81.86 → 56.18`), and trailing `Axiomorph v1` on `RB2` Math (`58.65`) and `RB2` Ties (`27.35`).
 
 ---
 
@@ -89,7 +104,7 @@ Given an unlabeled audit pool (`N=1,199`) and a fixed human annotation budget (`
 
 ## 5. Provenance & Acknowledgments
 
-- **Allen Institute for AI (Ai2) & HuggingFaceH4:** Public `allenai/Dolci-Instruct-DPO` (`ODC-By 1.0`), `HuggingFaceH4/ultrafeedback_binarized` (`MIT`), and `RewardBench 2` evaluation harness.
+- **Allen Institute for AI (Ai2), HuggingFaceH4 & LMArena / LMSYS:** Public `allenai/Dolci-Instruct-DPO` (`ODC-By 1.0`), `HuggingFaceH4/ultrafeedback_binarized` (`MIT`), `lmarena-ai/arena-human-preference-55k` (`Apache-2.0`), and `RewardBench 2` evaluation harness.
 - **Cleanlab:** Official `cleanlab` v2.9.0 library (Northcutt et al., JAIR 2021).
 - **Datasets:** Stanford `WILDS` (`Waterbirds`, `CivilComments`) and `Folktables` (`ACSIncome` CA 2018).
 
