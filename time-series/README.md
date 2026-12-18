@@ -26,7 +26,21 @@ All checkpoints below are standard drop-in `safetensors` models (`trust_remote_c
 
 ---
 
-## 2. Historical / Superseded `v1` Releases
+## 2. Official 100-Task `fev-bench` Zero-Shot Standings (`autogluon/fev`)
+
+Evaluated strictly zero-shot across all 100 tasks of [`autogluon/fev`](https://github.com/autogluon/fev) (`benchmarks/fev_bench/tasks.yaml`, `fev 0.11.0`) and ranked against all 72 complete official `fev-bench` models (`Seasonal Naive` baseline):
+
+| Model | Params | Official `fev-bench` Rank | Win Rate (↑) | Skill Score (↑) | Paired 100-Task Delta vs. Official Upstream Stock |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| [**`Axiomorph-Chronos2-v2`**](https://huggingface.co/axiomorph-research/Axiomorph-Chronos2-v2) | `119.5M` | **`#35 / 72`** *(stock `#36`)* | **`53.15%`** *(+2.88 pts)* | `46.86%` | `51W/49L` vs `Chronos-2` (`WQL -0.22%`, `MASE 56W/44L`) |
+| [**`Axiomorph-TiRex2-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-TiRex2-v1) | `82.5M` | **`#44 / 72`** *(stock `#45`)* | **`46.08%`** *(+0.85 pts)* | **`47.28%`** *(+1.78 pts)* | **`SQL -3.27%` · `WQL -3.81%` · `MASE -2.83%`** vs `TiRex-2` |
+| [**`Axiomorph-ChronosBolt-148M-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-ChronosBolt-148M-v1) | **`147.9M`** | **`#59 / 72`** *(beats `Moirai-2.0` `#61` & `205M` stock `#63`)* | **`29.18%`** *(+5.31 pts)* | **`39.89%`** | **`77W/23L` (`SQL -1.64%` · `WQL -2.13%` · `MASE -0.55%`)** vs `205M` `Chronos-Bolt` |
+| [**`Axiomorph-ChronosBolt-Base-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-ChronosBolt-Base-v1) | `205M` | **`#60 / 72`** *(beats `Moirai-2.0` `#61` & stock `#63`)* | **`27.72%`** *(+3.85 pts)* | **`39.99%`** | **`85W/15L` (`SQL -1.79%` · `WQL -1.82%` · `MASE -0.69%`)** vs `Chronos-Bolt` |
+| [**`Axiomorph-ChronosBolt-Small-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-ChronosBolt-Small-v1) | **`47.7M`** | **`#62 / 72`** *(beats `4.3×` larger `205M` stock `#63`)* | **`24.66%`** *(+0.79 pts)* | `38.88%` | `50W/50L` (`WQL -0.15%`, `3×` faster `0.34s` vs `1.01s`) vs `205M` `Chronos-Bolt` |
+
+---
+
+## 3. Historical / Superseded `v1` Releases
 
 Retained for reproducibility alongside their active upstream leaderboard submissions (`v2` recommended for new production deployments):
 
