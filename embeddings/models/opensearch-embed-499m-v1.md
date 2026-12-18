@@ -6,6 +6,7 @@
 **Weights:** [`axiomorph-research/Axiomorph-OpenSearch-Embed-499M-v1`](https://huggingface.co/axiomorph-research/Axiomorph-OpenSearch-Embed-499M-v1) *(Apache-2.0, `498.79M` total / `343.48M` active non-embedding parameters, `2,048-d`, `8,192` max tokens, `bfloat16` `safetensors`, `trust_remote_code=False`, rev `9d1efe65cd`)*  
 **Base Model:** [`opensearch-project/opensearch-neural-embed-v1`](https://huggingface.co/opensearch-project/opensearch-neural-embed-v1) *(Apache-2.0, `597.88M` total / `442.57M` active)*  
 **Full 41-Task Ledger:** [`mteb_eng_v2_opensearch_embed_499m_v1_summary.json`](../mteb_eng_v2_opensearch_embed_499m_v1_summary.json)  
+**Upstream MTEB PRs:** [`embeddings-benchmark/mteb#6380`](https://github.com/embeddings-benchmark/mteb/pull/6380) · [`embeddings-benchmark/results#934`](https://github.com/embeddings-benchmark/results/pull/934)  
 **Contact:** `evals@axiomorph-research.org`
 
 ## Official 41/41 `MTEB(eng, v2)` Category Breakdown (`mteb 2.28.6`, `bfloat16`, `8,192` Context)
