@@ -3,7 +3,7 @@
 **Organization:** `axiomorph-research`  
 **Focus:** Post-training optimization, weight-space adaptation, compression, and probabilistic calibration of foundation models  
 **Hugging Face:** [`huggingface.co/axiomorph-research`](https://huggingface.co/axiomorph-research)  
-**Contact:** `evals@axiomorph-research.org` | `contact@axiomorph-research.org`
+**Contact:** `feedback@axiomorph-research.org` | `evals@axiomorph-research.org` | `contact@axiomorph-research.org`
 
 To keep verification provenance explicit, tracks are separated into four tiers:
 1. [**Third-Party Verified / Merged Open-Weight Releases**](#1-third-party-verified--merged-open-weight-releases) — External maintainer verified or merged into official leaderboard repositories (`trust_remote_code=False` Hugging Face weights).
@@ -11,7 +11,7 @@ To keep verification provenance explicit, tracks are separated into four tiers:
 3. [**Self-Reported & Proprietary Method Evaluations (Black-Box)**](#3-self-reported--proprietary-method-evaluations-black-box) — Pre-publication / closed-method evaluations on standard public harnesses with full archived CSV ledgers (no public weights or code).
 4. [**Archived / Unreviewed External Submissions**](#4-archived--unreviewed-external-submissions) — Releases whose upstream PRs were closed without review, retired, or superseded.
 
-*(Operational real-time forecast feeds live separately in [`axiomorph-research/helio-est-1-feeds`](https://github.com/axiomorph-research/helio-est-1-feeds) rather than this benchmark ledger. All **Standing** columns record exact verified placement/bracket at the stated release or evaluation date.)*
+*(Operational real-time forecast feeds live separately in [`axiomorph-research/helio-est-1-feeds`](https://github.com/axiomorph-research/helio-est-1-feeds) and [`axiomorph-research/astro-est-1-feeds`](https://github.com/axiomorph-research/astro-est-1-feeds) rather than this benchmark ledger. All **Standing** columns record exact verified placement/bracket at the stated release or evaluation date.)*
 
 ---
 
@@ -19,7 +19,7 @@ To keep verification provenance explicit, tracks are separated into four tiers:
 
 | Published | Updated | Track | Released Checkpoint(s) | Standing (at Release) | Key Verified Metrics | External Verification / Upstream Status |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
-| 2026-12-13 | 2026-12-14 | [**Reward Models (`reward-models/`)**](reward-models/README.md) | [`Axiomorph-RM-Qwen3-1.7B-v1`](https://huggingface.co/axiomorph-research/Axiomorph-RM-Qwen3-1.7B-v1) | **`#1` `<=3B` `RM-Bench`** *(81.43 Difficulty / 80.8 Macro; Hard 71.36 > `4B` 67.9)* · **`+1.21` over LB `#49` base** *(RB2, 2026-12-13)* | **69.39** *(Ai2 RB2)* · **81.43** *(RM-Bench)* · **66.45** *(JudgeBench)* | **Ai2 Verified & Merged** ([`allenai/reward-bench#306`](https://github.com/allenai/reward-bench/pull/306) `ADDITIONAL_RESULTS.md`) |
+| 2026-12-13 | 2026-12-17 | [**Reward Models (`reward-models/`)**](reward-models/README.md) | [`Axiomorph-RM-Qwen3-1.7B-v1`](https://huggingface.co/axiomorph-research/Axiomorph-RM-Qwen3-1.7B-v1) | **`#1` `<=3B` `RM-Bench`** *(81.43 Difficulty / 80.8 Macro; Hard 71.36 > `4B` 67.9)* · **`+1.21` over LB `#49` base** *(RB2, 2026-12-13)* | **69.39** *(Ai2 RB2)* · **81.43** *(RM-Bench)* · **66.45** *(JudgeBench)* | **Ai2 Verified & Merged** ([`allenai/reward-bench#306`](https://github.com/allenai/reward-bench/pull/306) `ADDITIONAL_RESULTS.md`) |
 | 2026-12-14 | 2026-12-16 | [**Compact Text Embeddings (`embeddings/`)**](embeddings/README.md) | [`Axiomorph-BGE-Base-99M-v1`](https://huggingface.co/axiomorph-research/Axiomorph-BGE-Base-99M-v1) · [`Arctic-Embed-99M-v1`](https://huggingface.co/axiomorph-research/Axiomorph-Arctic-Embed-99M-v1) *(`<100M` Total / `76M` Active)* | **`Arctic-99M:` `#1` `<100M` Total Retrieval** *(56.97, +2.12 vs `#2`)* <br> **`BGE-99M:` `#1` `<100M` Total PairClassification** *(86.28)* · **`#2` `<100M` Total Mean Task** *(64.95)* · **`#3` Borda** *(2026-12-16)* | **BGE-99M:** **64.95** Task · **60.57** Type <br> **Arctic-99M:** **60.99** Task · **56.97** Retrieval | **Merged (Registry + Results)** ([`mteb#6274`](https://github.com/embeddings-benchmark/mteb/pull/6274) · [`results#922`](https://github.com/embeddings-benchmark/results/pull/922)) |
 | 2026-12-15 | 2026-12-17 | [**Compact Text Embeddings (`embeddings/`)**](embeddings/README.md) | [`Axiomorph-Harrier-250M-v1`](https://huggingface.co/axiomorph-research/Axiomorph-Harrier-250M-v1) *(`250M` Total / `82M` Active, `32K` MIT)* | **`#1` `<100M` Active Params** *(82.08M active: 67.09 Task / 62.09 Type vs `#2` 65.93 / 61.40)* <br> **`#3` `<=250M` Total** *(**`#2`** MIT/Apache-2.0, 2026-12-17)* | **67.09** Task · **62.09** Type · **54.27** Retrieval | **Merged (Registry + Results)** ([`mteb#6295`](https://github.com/embeddings-benchmark/mteb/pull/6295) · [`results#926`](https://github.com/embeddings-benchmark/results/pull/926)) |
 
@@ -82,6 +82,10 @@ Public evaluation suites, open-weight backbones, and reference datasets credited
 - **Numenta (`NAB`) & `TSB-AD` Authors** — Real-world labeled streaming anomaly datasets and Volume Under the Surface (`VUS-PR`) evaluation standard.
 - **Cleanlab** — Official `cleanlab` v2.9.0 library for label-issue detection benchmarks.
 - **Google, Microsoft, BAAI, Snowflake AI Research & MTEB Authors** — Open Apache-2.0 `embeddinggemma-2` and `snowflake-arctic-embed-m-v1.5`, MIT `harrier-oss-v1-270m` and `bge-base-en-v1.5`, and the 41-task `MTEB(eng, v2)` benchmark suite.
+
+## Community & Feedback
+
+Found an edge case, benchmark discrepancy, or integration issue with any checkpoint, dataset, or ledger? Open an Issue in this repository, start a thread in the corresponding Hugging Face **Community** tab, or write to **`feedback@axiomorph-research.org`** — real-world reports directly guide our next releases. If these releases or verification ledgers are useful in your work, consider starring this repository or liking the Hugging Face cards.
 
 ## Citation
 
