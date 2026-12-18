@@ -33,7 +33,7 @@ Retained for reproducibility alongside their active upstream leaderboard submiss
 | Model | Params | Official Norm CRPS (↓) | Official Norm MASE (↓) | Mean WQL (↓) | Mean MSIS (↓) | Upstream / Ledger |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | [**`Axiomorph-Chronos2-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-Chronos2-v1) | `119.5M` | `0.4761` *(-2.01%)* | `0.6923` *(-0.83%)* | `0.20129` | `18.781` | [Report](models/chronos2-v1.md) · [CSV](all_results.csv) · [`gift-eval#282`](https://github.com/SalesforceAIResearch/gift-eval/pull/282) |
-| [**`Axiomorph-Chronos2-99M-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-Chronos2-99M-v1) | `99.94M` | `0.4786` *(-1.40%)* | `0.6931` *(-0.67%)* | `0.20430` | `18.599` | [Report](models/chronos2-99m-v1.md) · [CSV](all_results_chronos2_99m.csv) · [`gift-eval#285`](https://github.com/SalesforceAIResearch/gift-eval/pull/285) |
+| [**`Axiomorph-Chronos2-99M-v1`**](https://huggingface.co/axiomorph-research/Axiomorph-Chronos2-99M-v1) | `99.94M` | `0.4786` *(-1.40%)* | `0.6931` *(-0.67%)* | `0.20430` | `18.599` | [Report](models/chronos2-99m-v1.md) · [CSV](all_results_chronos2_99m.csv) · [`gift-eval#285`](https://github.com/SalesforceAIResearch/gift-eval/pull/285) *(**merged**)* |
 
 ---
 
