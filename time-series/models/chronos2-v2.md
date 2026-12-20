@@ -10,7 +10,7 @@
 **Contact:** `evals@axiomorph-research.org`
 
 
-> **Scope Note:** `Axiomorph-Chronos2-v2` is optimized for univariate and historical multivariate forecasting (verified across all 97 GIFT-Eval configurations). For workflows heavily reliant on known-future external covariates (e.g., scheduled promotions, holiday spikes, or exogenous weather forecasts), consider stock `amazon/chronos-2` or [`Axiomorph-TiRex2-v1`](https://huggingface.co/axiomorph-research/Axiomorph-TiRex2-v1).
+> **Scope Note:** `Axiomorph-Chronos2-v2` is optimized for univariate and historical multivariate forecasting (verified across all 97 GIFT-Eval configurations). For general-purpose deployments including known-future external covariates (e.g., scheduled promotions, holiday spikes, or exogenous weather forecasts), use [`Axiomorph-Chronos2-v3`](chronos2-v3.md) ([HF](https://huggingface.co/axiomorph-research/Axiomorph-Chronos2-v3)), which improves strictly over stock `amazon/chronos-2` across both `97/97` GIFT-Eval (`7/7` domains) and `100/100` `fev-bench` (`33/46` covariate wins, `45/54` non-covariate wins).
 ## 1. Official 97-Configuration Aggregate Results (`bfloat16`, `cross_learning=True`)
 
 | Metric | Stock `amazon/chronos-2` | `Axiomorph-Chronos2-v1` | **`Axiomorph-Chronos2-v2`** | Delta (`v2` vs. Stock) |
