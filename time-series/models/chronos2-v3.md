@@ -9,7 +9,7 @@
 **Ledgers:** [`all_results_chronos2_v3.csv`](../all_results_chronos2_v3.csv) (`97/97` GIFT-Eval) · [`fev100_chronos2_v3.csv`](../fev100_chronos2_v3.csv) (`100/100` `fev-bench`) · **Eval Script:** [`evaluate_gifteval.py`](../evaluate_gifteval.py)  
 **Contact:** `evals@axiomorph-research.org` · `feedback@axiomorph-research.org`
 
-> **Zero-Caveat Upgrade over `v2`:** `Axiomorph-Chronos2-v3` improves strictly over stock `amazon/chronos-2` across **all 3 official GIFT-Eval metrics** (`CRPS`, `MASE`, `MSIS`), **all 7 official domains**, **all 3 horizons**, and **all 100 `fev-bench` tasks** — including all **46 covariate-conditioned tasks (`-0.28%`, `33/46` wins)** and all **54 non-covariate tasks (`-0.44%`, `45/54` wins)** — eliminating the covariate-conditioning and MSIS regressions present in `v2` while cutting raw quantile crossings from `32` (stock) down to `3` (`-90.6%`).
+> **Upgrade over `v2`:** `Axiomorph-Chronos2-v3` improves over stock `amazon/chronos-2` across **all 3 official GIFT-Eval metrics** (`CRPS`, `MASE`, `MSIS`), **all 7 official domains**, **all 3 horizons**, and **all 100 `fev-bench` tasks** — including all **46 covariate-conditioned tasks (`-0.28%`, `33/46` wins)** and all **54 non-covariate tasks (`-0.44%`, `45/54` wins)** — eliminating the covariate-conditioning and MSIS regressions present in `v2`.
 
 ## 1. Official `GIFT-Eval` 97-Configuration Aggregate Results (`bfloat16`, `cross_learning=True`)
 
