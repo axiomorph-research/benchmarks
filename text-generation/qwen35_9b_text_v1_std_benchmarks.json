@@ -1,0 +1,106 @@
+{
+  "model_id": "axiomorph-research/Axiomorph-Qwen3.5-9B-Text-v1",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "revision": "346f247044005a873943de82c45c8a5867475573",
+  "license": "apache-2.0",
+  "architecture": "Qwen3_5ForCausalLM",
+  "model_type": "qwen3_5_text",
+  "params_total": 8952641536,
+  "weight_footprint_q4_g64_gb": 4.69,
+  "protocol": {
+    "decoding": "greedy (do_sample=False, enable_thinking=False)",
+    "max_new_tokens": 512,
+    "quantization_sim": "4-bit group_size=64 (MLX q4_g64 profile)",
+    "total_tasks": 1740
+  },
+  "results": {
+    "Qwen/Qwen3.5-9B": {
+      "bf16": {
+        "humaneval": {
+          "split": "openai/openai_humaneval:test",
+          "passed": 135,
+          "total": 164,
+          "pass_at_1_pct": 82.32
+        },
+        "mbpp_sanitized": {
+          "split": "google-research-datasets/mbpp:sanitized/test",
+          "passed": 201,
+          "total": 257,
+          "pass_at_1_pct": 78.21
+        },
+        "gsm8k": {
+          "split": "openai/gsm8k:main/test",
+          "correct": 1184,
+          "total": 1319,
+          "accuracy_pct": 89.76
+        },
+        "macro_average_pct": 83.43
+      },
+      "q4_g64": {
+        "humaneval": {
+          "split": "openai/openai_humaneval:test",
+          "passed": 131,
+          "total": 164,
+          "pass_at_1_pct": 79.88
+        },
+        "mbpp_sanitized": {
+          "split": "google-research-datasets/mbpp:sanitized/test",
+          "passed": 194,
+          "total": 257,
+          "pass_at_1_pct": 75.49
+        },
+        "gsm8k": {
+          "split": "openai/gsm8k:main/test",
+          "correct": 1179,
+          "total": 1319,
+          "accuracy_pct": 89.39
+        },
+        "macro_average_pct": 81.59
+      }
+    },
+    "axiomorph-research/Axiomorph-Qwen3.5-9B-Text-v1": {
+      "bf16": {
+        "humaneval": {
+          "split": "openai/openai_humaneval:test",
+          "passed": 136,
+          "total": 164,
+          "pass_at_1_pct": 82.93
+        },
+        "mbpp_sanitized": {
+          "split": "google-research-datasets/mbpp:sanitized/test",
+          "passed": 197,
+          "total": 257,
+          "pass_at_1_pct": 76.65
+        },
+        "gsm8k": {
+          "split": "openai/gsm8k:main/test",
+          "correct": 1193,
+          "total": 1319,
+          "accuracy_pct": 90.45
+        },
+        "macro_average_pct": 83.34
+      },
+      "q4_g64": {
+        "humaneval": {
+          "split": "openai/openai_humaneval:test",
+          "passed": 132,
+          "total": 164,
+          "pass_at_1_pct": 80.49
+        },
+        "mbpp_sanitized": {
+          "split": "google-research-datasets/mbpp:sanitized/test",
+          "passed": 194,
+          "total": 257,
+          "pass_at_1_pct": 75.49
+        },
+        "gsm8k": {
+          "split": "openai/gsm8k:main/test",
+          "correct": 1195,
+          "total": 1319,
+          "accuracy_pct": 90.6
+        },
+        "macro_average_pct": 82.19
+      }
+    }
+  }
+}
