@@ -7,6 +7,7 @@
 **Base Model:** [`amazon/chronos-3-base`](https://huggingface.co/amazon/chronos-3-base)  
 **Weights:** [`axiomorph-research/Axiomorph-Chronos-3-Base-v1`](https://huggingface.co/axiomorph-research/Axiomorph-Chronos-3-Base-v1)  
 **Full Ledgers:** [97-Config GIFT-Eval CSV](../all_results_chronos3_base_v1.csv) · [100-Task `fev-bench` CSV](../fev100_chronos3_base_v1.csv)  
+**Upstream Leaderboard PRs:** [`SalesforceAIResearch/gift-eval#302`](https://github.com/SalesforceAIResearch/gift-eval/pull/302) · [`autogluon/fev#273`](https://github.com/autogluon/fev/pull/273)  
 **Contact:** `evals@axiomorph-research.org`
 
 ---
