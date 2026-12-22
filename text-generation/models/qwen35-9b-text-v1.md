@@ -4,6 +4,7 @@
 
 **Organization:** `axiomorph-research`  
 **Weights:** [`axiomorph-research/Axiomorph-Qwen3.5-9B-Text-v1`](https://huggingface.co/axiomorph-research/Axiomorph-Qwen3.5-9B-Text-v1) *(Apache-2.0, `8.95B` parameters, `Qwen3_5ForCausalLM`, `model_type: "qwen3_5_text"`, `bfloat16` `safetensors`, `trust_remote_code=False`, rev `346f247044`)*  
+**Apple Silicon `MLX` 4-Bit Companion:** [`axiomorph-research/Axiomorph-Qwen3.5-9B-Text-v1-MLX-4bit`](https://huggingface.co/axiomorph-research/Axiomorph-Qwen3.5-9B-Text-v1-MLX-4bit) *(Apache-2.0, `4.69 GB`, `q_bits=4, q_group_size=64`, rev `a03cc5cd56`)*  
 **Base Model:** [`Qwen/Qwen3.5-9B`](https://huggingface.co/Qwen/Qwen3.5-9B) *(Apache-2.0)*  
 **Full Benchmark Ledger:** [`qwen35_9b_text_v1_std_benchmarks.json`](../qwen35_9b_text_v1_std_benchmarks.json)  
 **Contact:** `feedback@axiomorph-research.org` · `evals@axiomorph-research.org`
@@ -33,7 +34,19 @@ Evaluated under identical greedy decoding (`do_sample=False`, `enable_thinking=F
 | **`Axiomorph-Qwen3.5-9B-Text-v1` (32K KV, MLX4)** | **`4.69 GB`** | `1.04 GB` | **`5.73 GB`** | **`~20.5 tok/s`** | **Yes (`4.77 GB` headroom)** |
 | **`Axiomorph-Qwen3.5-9B-Text-v1` (64K KV, MLX4)** | **`4.69 GB`** | `2.04 GB` | **`6.73 GB`** | **`~20.5 tok/s`** | **Yes (`3.77 GB` headroom)** |
 
-## Reproduction (PyTorch `transformers >= 5.0`)
+## Reproduction
+
+### Apple Silicon (`MLX` 4-Bit — `4.69 GB`)
+
+```bash
+pip install -U mlx-lm
+mlx_lm.generate \
+  --model axiomorph-research/Axiomorph-Qwen3.5-9B-Text-v1-MLX-4bit \
+  --prompt "Write a concise Python implementation of an LRU cache." \
+  --max-tokens 384
+```
+
+### PyTorch `transformers >= 5.0` (`bfloat16`)
 
 ```python
 import torch
