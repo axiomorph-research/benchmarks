@@ -1,9 +1,9 @@
 # AI-Generated Text Detection (`ai-detection/`)
 
 **Organization:** `axiomorph-research`  
-**Flagship Release (Recommended):** [`axiomorph-research/Axiomorph-Detect-v2`](https://huggingface.co/axiomorph-research/Axiomorph-Detect-v2) (`1B`, Apache-2.0, `jhu-clsp/ettin-encoder-1b`, `8,192`-token context, `safetensors`, `trust_remote_code=False`, calibrated `axiomorph.utility.v1` conformal sidecar, `sha=a4bb9ee8dd`)  
+**Flagship Release (Recommended):** [`axiomorph-research/Axiomorph-Detect-v2`](https://huggingface.co/axiomorph-research/Axiomorph-Detect-v2) (`1B`, Apache-2.0, `jhu-clsp/ettin-encoder-1b`, `8,192`-token context, `safetensors`, `trust_remote_code=False`, calibrated `axiomorph.utility.v1` threshold config, `sha=a4bb9ee8dd`)  
 **Compact Release:** [`axiomorph-research/Axiomorph-Detect-v1`](https://huggingface.co/axiomorph-research/Axiomorph-Detect-v1) (`395M`, Apache-2.0, `ModernBERT-large`, `8,192`-token context, `safetensors`, `trust_remote_code=False`)  
-**Interactive Demo:** [`axiomorph-research/Axiomorph-Detect-v1-Demo`](https://huggingface.co/spaces/axiomorph-research/Axiomorph-Detect-v1-Demo)  
+**Interactive Demo:** [`axiomorph-research/Axiomorph-Detect-Demo`](https://huggingface.co/spaces/axiomorph-research/Axiomorph-Detect-Demo)  
 **Upstream Leaderboard Submission:** [`liamdugan/raid#255`](https://github.com/liamdugan/raid/pull/255) (`raid-bench.xyz`, `v1` blind test submitted; `v2` evaluation queued)  
 **Contact:** `evals@axiomorph-research.org`
 
