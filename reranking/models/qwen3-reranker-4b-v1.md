@@ -3,6 +3,7 @@
 [← Back to Cross-Encoder Rerankers Dashboard](../README.md)
 
 - **Hugging Face:** [`axiomorph-research/Axiomorph-Qwen3-Reranker-4B-v1`](https://huggingface.co/axiomorph-research/Axiomorph-Qwen3-Reranker-4B-v1) (`rev 8d471aa2ad`)
+- **Apple Silicon MLX Companion (`4-bit`, `2.11 GiB`, `4.50 bits/wt`):** [`axiomorph-research/Axiomorph-Qwen3-Reranker-4B-v1-MLX-4bit`](https://huggingface.co/axiomorph-research/Axiomorph-Qwen3-Reranker-4B-v1-MLX-4bit) (`rev 17446adaca`)
 - **Base Model:** [`Qwen/Qwen3-Reranker-4B`](https://huggingface.co/Qwen/Qwen3-Reranker-4B) (`trust_remote_code=False`, `bfloat16` `safetensors`)
 - **Two-Stage Stack Pairing:** [`axiomorph-research/Axiomorph-Qwen3-Embedding-8B-v1`](https://huggingface.co/axiomorph-research/Axiomorph-Qwen3-Embedding-8B-v1)
 

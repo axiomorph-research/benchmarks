@@ -99,6 +99,46 @@
         "mean_global_ap": 65.83
       }
     },
+    "axiomorph-research/Axiomorph-Qwen3-Reranker-4B-v1-MLX-4bit": {
+      "base_model": "axiomorph-research/Axiomorph-Qwen3-Reranker-4B-v1",
+      "revision": "17446adacaec7476ff61759f7744b66869e03026",
+      "format": "mlx_4bit_affine_g64",
+      "bits_per_weight": 4.501,
+      "size_gib": 2.107,
+      "license": "apache-2.0",
+      "affine_4bit_g64": {
+        "AskUbuntuDupQuestions": {
+          "ndcg_at_10": 75.0,
+          "map": 69.37,
+          "mrr_at_10": 81.09,
+          "global_ap": 58.1
+        },
+        "SciFact": {
+          "ndcg_at_10": 73.86,
+          "map": 70.95,
+          "mrr_at_10": 71.23,
+          "global_ap": 68.03
+        },
+        "NFCorpus": {
+          "ndcg_at_10": 34.68,
+          "map": 49.85,
+          "mrr_at_10": 57.09,
+          "global_ap": 54.25
+        },
+        "TREC-COVID": {
+          "ndcg_at_10": 61.29,
+          "map": 75.68,
+          "mrr_at_10": 87.28,
+          "global_ap": 84.53
+        },
+        "mean_ndcg_at_10": 61.21,
+        "mean_global_ap": 66.23
+      },
+      "base_paired_affine_4bit_g64": {
+        "mean_ndcg_at_10": 61.19,
+        "mean_global_ap": 65.83
+      }
+    },
     "axiomorph-research/Axiomorph-Qwen3-Reranker-0.6B-v1": {
       "base_model": "Qwen/Qwen3-Reranker-0.6B",
       "revision": "0cd90f5cf19712c7203a5d33694fce064046cd5b",
