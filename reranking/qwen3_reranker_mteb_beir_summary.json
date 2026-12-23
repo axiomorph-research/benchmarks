@@ -1,0 +1,173 @@
+{
+  "track": "Cross-Encoder Rerankers",
+  "evaluation_date": "2026-12-23",
+  "benchmark_suite": "4-Task Official Public MTEB(eng, v2) Reranking + BEIR (100% Full Official Test Splits, 28,410 Pairs)",
+  "tasks": {
+    "AskUbuntuDupQuestions": {
+      "source": "MTEB(eng, v2)",
+      "queries": 361,
+      "pairs": 7220,
+      "candidates": "official top_ranked"
+    },
+    "SciFact": {
+      "source": "BEIR",
+      "queries": 300,
+      "pairs": 9000,
+      "candidates": "deterministic TF-IDF top-30"
+    },
+    "NFCorpus": {
+      "source": "BEIR",
+      "queries": 323,
+      "pairs": 9690,
+      "candidates": "deterministic TF-IDF top-30"
+    },
+    "TREC-COVID": {
+      "source": "BEIR",
+      "queries": 50,
+      "pairs": 2500,
+      "candidates": "deterministic TF-IDF top-50"
+    }
+  },
+  "models": {
+    "axiomorph-research/Axiomorph-Qwen3-Reranker-4B-v1": {
+      "base_model": "Qwen/Qwen3-Reranker-4B",
+      "revision": "8d471aa2ad0ee974878af227a0513012808bacad",
+      "params": 4021784576,
+      "license": "apache-2.0",
+      "bfloat16": {
+        "AskUbuntuDupQuestions": {
+          "ndcg_at_10": 76.58,
+          "map": 70.68,
+          "mrr_at_10": 83.59,
+          "global_ap": 59.1
+        },
+        "SciFact": {
+          "ndcg_at_10": 74.55,
+          "map": 72.13,
+          "mrr_at_10": 72.35,
+          "global_ap": 69.48
+        },
+        "NFCorpus": {
+          "ndcg_at_10": 34.4,
+          "map": 49.33,
+          "mrr_at_10": 56.58,
+          "global_ap": 53.73
+        },
+        "TREC-COVID": {
+          "ndcg_at_10": 61.55,
+          "map": 77.24,
+          "mrr_at_10": 88.9,
+          "global_ap": 85.72
+        },
+        "mean_ndcg_at_10": 61.77,
+        "mean_global_ap": 67.01
+      },
+      "affine_4bit_g64": {
+        "AskUbuntuDupQuestions": {
+          "ndcg_at_10": 75.0,
+          "map": 69.37,
+          "mrr_at_10": 81.09,
+          "global_ap": 58.1
+        },
+        "SciFact": {
+          "ndcg_at_10": 73.86,
+          "map": 70.95,
+          "mrr_at_10": 71.23,
+          "global_ap": 68.03
+        },
+        "NFCorpus": {
+          "ndcg_at_10": 34.68,
+          "map": 49.85,
+          "mrr_at_10": 57.09,
+          "global_ap": 54.25
+        },
+        "TREC-COVID": {
+          "ndcg_at_10": 61.29,
+          "map": 75.68,
+          "mrr_at_10": 87.28,
+          "global_ap": 84.53
+        },
+        "mean_ndcg_at_10": 61.21,
+        "mean_global_ap": 66.23
+      },
+      "base_paired_bfloat16": {
+        "mean_ndcg_at_10": 61.88,
+        "mean_global_ap": 66.48
+      },
+      "base_paired_affine_4bit_g64": {
+        "mean_ndcg_at_10": 61.19,
+        "mean_global_ap": 65.83
+      }
+    },
+    "axiomorph-research/Axiomorph-Qwen3-Reranker-0.6B-v1": {
+      "base_model": "Qwen/Qwen3-Reranker-0.6B",
+      "revision": "0cd90f5cf19712c7203a5d33694fce064046cd5b",
+      "params": 595776512,
+      "license": "apache-2.0",
+      "bfloat16": {
+        "AskUbuntuDupQuestions": {
+          "ndcg_at_10": 70.36,
+          "map": 64.88,
+          "mrr_at_10": 77.12,
+          "global_ap": 53.48
+        },
+        "SciFact": {
+          "ndcg_at_10": 73.82,
+          "map": 70.69,
+          "mrr_at_10": 71.31,
+          "global_ap": 65.36
+        },
+        "NFCorpus": {
+          "ndcg_at_10": 33.92,
+          "map": 48.24,
+          "mrr_at_10": 56.02,
+          "global_ap": 51.3
+        },
+        "TREC-COVID": {
+          "ndcg_at_10": 60.7,
+          "map": 74.2,
+          "mrr_at_10": 88.81,
+          "global_ap": 83.87
+        },
+        "mean_ndcg_at_10": 59.7,
+        "mean_global_ap": 63.5
+      },
+      "affine_4bit_g64": {
+        "AskUbuntuDupQuestions": {
+          "ndcg_at_10": 68.55,
+          "map": 62.72,
+          "mrr_at_10": 74.7,
+          "global_ap": 51.26
+        },
+        "SciFact": {
+          "ndcg_at_10": 72.94,
+          "map": 70.03,
+          "mrr_at_10": 70.52,
+          "global_ap": 61.78
+        },
+        "NFCorpus": {
+          "ndcg_at_10": 33.97,
+          "map": 48.22,
+          "mrr_at_10": 56.02,
+          "global_ap": 48.96
+        },
+        "TREC-COVID": {
+          "ndcg_at_10": 58.29,
+          "map": 71.46,
+          "mrr_at_10": 83.66,
+          "global_ap": 82.48
+        },
+        "mean_ndcg_at_10": 58.44,
+        "mean_global_ap": 61.12
+      },
+      "base_paired_bfloat16": {
+        "mean_ndcg_at_10": 59.59,
+        "mean_global_ap": 63.39
+      },
+      "base_paired_affine_4bit_g64": {
+        "mean_ndcg_at_10": 58.12,
+        "mean_global_ap": 60.81
+      }
+    }
+  }
+}
