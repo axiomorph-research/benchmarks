@@ -4,7 +4,7 @@
 **Flagship Release (Recommended):** [`axiomorph-research/Axiomorph-Detect-v2`](https://huggingface.co/axiomorph-research/Axiomorph-Detect-v2) (`1B`, Apache-2.0, `jhu-clsp/ettin-encoder-1b`, `8,192`-token context, `safetensors`, `trust_remote_code=False`, calibrated `axiomorph.utility.v1` threshold config, `sha=953c38acb1`)  
 **Compact Release:** [`axiomorph-research/Axiomorph-Detect-v1`](https://huggingface.co/axiomorph-research/Axiomorph-Detect-v1) (`395M`, Apache-2.0, `ModernBERT-large`, `8,192`-token context, `safetensors`, `trust_remote_code=False`)  
 **Interactive Demo:** [`axiomorph-research/Axiomorph-Detect-Demo`](https://huggingface.co/spaces/axiomorph-research/Axiomorph-Detect-Demo)  
-**Upstream Leaderboard Submission:** [`liamdugan/raid#255`](https://github.com/liamdugan/raid/pull/255) (`raid-bench.xyz`, `v1` blind test submitted; `v2` blind test scoring in progress)  
+**Upstream Leaderboard Submissions:** [`liamdugan/raid#256`](https://github.com/liamdugan/raid/pull/256) (`v2` blind test submitted) · [`liamdugan/raid#255`](https://github.com/liamdugan/raid/pull/255) (`v1` blind test submitted) (`raid-bench.xyz`)  
 **Contact:** `evals@axiomorph-research.org`
 
 ---
