@@ -9,18 +9,19 @@ Standalone open-weight `transformers` and native Apple Silicon `MLX` checkpoints
 
 ---
 
-## 1. Qwen3 Apple Silicon MLX-3bit Series (6-Benchmark Standard Splits)
+## 1. Apple Silicon MLX-3bit Series (6-Benchmark Standard Splits)
 
-Ready-to-run quantized Apple Silicon `MLX` packages (`Apache-2.0`) for [`mlx-lm`](https://github.com/ml-explore/mlx-lm) across `8 GB`, `16 GB`, and `24 GB+` Macs:
+Ready-to-run quantized Apple Silicon `MLX` packages (`Apache-2.0` / `MIT`) for [`mlx-lm`](https://github.com/ml-explore/mlx-lm) across `8 GB`, `16 GB`, and `24 GB+` Macs:
 
 | Model | Base Family | Footprint | ARC-C | MMLU | HellaSwag | HumanEval | MBPP | GSM8K | 6-Bench Macro | HF Release |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | [**`Axiomorph-Qwen3-32B-Text-v1-MLX-3bit`**](https://huggingface.co/axiomorph-research/Axiomorph-Qwen3-32B-Text-v1-MLX-3bit) | `Qwen/Qwen3-32B` | **`14.23 GiB`** | `58.02%` | `77.66%` | `77.07%` | **`83.54%`** | `78.21%` | **`82.71%`** | **`76.20%`** *(95.8% of BF16)* | [Public HF](https://huggingface.co/axiomorph-research/Axiomorph-Qwen3-32B-Text-v1-MLX-3bit) |
 | [**`Axiomorph-Qwen3-14B-Text-v1-MLX-3bit`**](https://huggingface.co/axiomorph-research/Axiomorph-Qwen3-14B-Text-v1-MLX-3bit) | `Qwen/Qwen3-14B` | **`6.49 GiB`** | `59.04%` | `72.27%` | `75.83%` | **`82.32%`** | `75.10%` | **`82.26%`** | **`74.47%`** *(95.8% of BF16)* | [Public HF](https://huggingface.co/axiomorph-research/Axiomorph-Qwen3-14B-Text-v1-MLX-3bit) |
+| [**`Axiomorph-Phi4-14B-Text-v1-MLX-3bit`**](https://huggingface.co/axiomorph-research/Axiomorph-Phi4-14B-Text-v1-MLX-3bit) | `microsoft/phi-4` | **`6.40 GiB`** | `54.95%` | `74.38%` | `79.34%` | **`81.71%`** | `72.76%` | **`79.61%`** | **`73.79%`** *(98.6% of BF16)* | [Public HF](https://huggingface.co/axiomorph-research/Axiomorph-Phi4-14B-Text-v1-MLX-3bit) |
 | [**`Axiomorph-Qwen3-8B-Text-v2-MLX-3bit`**](https://huggingface.co/axiomorph-research/Axiomorph-Qwen3-8B-Text-v2-MLX-3bit) | `Qwen/Qwen3-8B` | **`3.66 GiB`** | `53.58%` | `68.49%` | `69.66%` | **`78.66%`** | `65.37%` | **`84.23%`** | **`70.00%`** | [Public HF](https://huggingface.co/axiomorph-research/Axiomorph-Qwen3-8B-Text-v2-MLX-3bit) |
 | [**`Axiomorph-Qwen3-4B-Text-v1-MLX-3bit`**](https://huggingface.co/axiomorph-research/Axiomorph-Qwen3-4B-Text-v1-MLX-3bit) | `Qwen/Qwen3-4B` | **`1.80 GiB`** | `46.59%` | `62.52%` | `62.65%` | `70.73%` | `53.31%` | `79.08%` | **`62.48%`** | [Public HF](https://huggingface.co/axiomorph-research/Axiomorph-Qwen3-4B-Text-v1-MLX-3bit) |
 
-*Upstream `bfloat16` references on identical splits: `Qwen/Qwen3-32B` (`61.0 GiB`): `79.55%` macro (`ARC-C 60.84%`, `MMLU 79.37%`, `HellaSwag 81.26%`, `HumanEval 88.41%`, `MBPP 83.66%`, `GSM8K 83.78%`); `Qwen/Qwen3-14B` (`29.5 GiB`): `77.71%` macro (`ARC-C 60.58%`, `MMLU 76.22%`, `HellaSwag 78.03%`, `HumanEval 87.20%`, `MBPP 80.54%`, `GSM8K 83.70%`); `Qwen/Qwen3-8B` (`15.3 GiB`): `73.33%` macro.*
+*Upstream `bfloat16` references on identical splits: `Qwen/Qwen3-32B` (`61.0 GiB`): `79.55%` macro (`ARC-C 60.84%`, `MMLU 79.37%`, `HellaSwag 81.26%`, `HumanEval 88.41%`, `MBPP 83.66%`, `GSM8K 83.78%`); `Qwen/Qwen3-14B` (`29.5 GiB`): `77.71%` macro (`ARC-C 60.58%`, `MMLU 76.22%`, `HellaSwag 78.03%`, `HumanEval 87.20%`, `MBPP 80.54%`, `GSM8K 83.70%`); `microsoft/phi-4` (`27.31 GiB`): `74.82%` macro (`ARC-C 55.89%`, `MMLU 76.23%`, `HellaSwag 81.24%`, `HumanEval 83.54%`, `MBPP 75.88%`, `GSM8K 76.12%`); `Qwen/Qwen3-8B` (`15.3 GiB`): `73.33%` macro.*
 
 ---
 
@@ -38,6 +39,7 @@ Ready-to-run quantized Apple Silicon `MLX` packages (`Apache-2.0`) for [`mlx-lm`
 ## Acknowledgments
 
 - **Alibaba Qwen (`Qwen3-32B`, `Qwen3-14B`, `Qwen3-8B`, `Qwen3-4B`, `Qwen3.5-27B`, `Qwen3.5-9B`)** for open Apache-2.0 base weights.
+- **Microsoft (`microsoft/phi-4`)** for open MIT base weights.
 - **Apple [`mlx-lm`](https://github.com/ml-explore/mlx-lm)** for Apple Silicon MLX runtime support.
 - **AllenAI (`ai2_arc`), CAIS (`mmlu`), Rowan Zellers et al. (`hellaswag`), OpenAI (`openai_humaneval`, `gsm8k`), and Google Research (`mbpp`)** for standardized public evaluation splits.
 
@@ -57,5 +59,6 @@ Ready-to-run quantized Apple Silicon `MLX` packages (`Apache-2.0`) for [`mlx-lm`
 ## License & Attribution
 
 - `Axiomorph-Qwen3-{32B,14B,4B}-Text-v1-MLX-3bit` and `Axiomorph-Qwen3-8B-Text-v2-MLX-3bit`: Derived from `Qwen/Qwen3-{32B,14B,8B,4B}` under the **Apache License 2.0**.
+- `Axiomorph-Phi4-14B-Text-v1-MLX-3bit`: Derived from `microsoft/phi-4` under the **MIT License**.
 - `Axiomorph-Qwen3.5-27B-Text-v1-MLX`: Derived from `Qwen/Qwen3.5-27B` under the **Apache License 2.0**.
 - `Axiomorph-Qwen3.5-9B-Text-v1` and `Axiomorph-Qwen3.5-9B-Text-v1-MLX-4bit`: Derived from `Qwen/Qwen3.5-9B` under the **Apache License 2.0**.
