@@ -1,21 +1,49 @@
-# AI & Agent Security Track
+# AI & Agent Security Track (`ai-security/`)
 
 - **Organization:** [Axiomorph Research](https://github.com/axiomorph-research)
-- **Domain:** Prompt Injection, Indirect RAG Injection, Tool/Shell Abuse, and Policy Jailbreak Guardrails
-- **Contact:** `evals@axiomorph-research.org`
+- **Availability:** Proprietary Private / Hosted Enterprise Guardrail Suite (black-box evaluation only; weights are not distributed publicly). Contact `evals@axiomorph-research.org` for API access or enterprise evaluation.
+- **Domain:** Multi-Turn Agentic Tool Security, Prompt Injection, Indirect RAG Injection, Tool/Shell Abuse, and Policy Jailbreak Guardrails
 
 ---
 
-## 1. `Axiomorph-Guard-v2` (`Apache-2.0`, `149M`, `8,192`-Token Context, GPU-Native)
+## 1. Flagship Hosted Agentic Firewall: `Axiomorph-Guard-Agent-v1` (Proprietary, Closed-Weight)
 
-- **Hugging Face:** [`axiomorph-research/Axiomorph-Guard-v2`](https://huggingface.co/axiomorph-research/Axiomorph-Guard-v2)
-- **Base Model:** [`answerdotai/ModernBERT-base`](https://huggingface.co/answerdotai/ModernBERT-base) (`Apache-2.0`, `trust_remote_code=False`)
-- **Artifacts:** Standard `bfloat16` `model.safetensors` (`615.08 MB`) for stock `transformers` (`AutoModelForSequenceClassification`, `0: BENIGN`, `1: MALICIOUS`)
-- **Typical Latency:** `~14 ms` GPU (`bfloat16`, `B=1`) · `~0.5–1.6 ms/ex` GPU (`B=32`) · `~66 ms` CPU (`float32`, 4 threads)
+**Axiomorph-Guard-Agent-v1** is Axiomorph Research's flagship stateful multi-turn agentic and tool-use security firewall, complementing our single-turn **Axiomorph-Guard-v2** and **Axiomorph-Guard-v1** classifiers (all three models are proprietary, closed-weight hosted capabilities). It evaluates full multi-turn agent trajectories across user prompts, tool outputs, and structured schemas with strict zero-PII telemetry compliance and calibrated session-level false-block guarantees.
+
+### Multi-Suite Held-Out Evaluation (`152` Unique Benign Sessions, `335` Attack Sessions)
+
+Evaluated strictly offline on held-out multi-turn trajectories with zero test-set calibration leakage (`11.20 ms` median GPU inference per turn at batch size 1):
+
+| Evaluation Suite | Channel | Benign Sessions | Benign False-Block Rate (Lower is Better) | Attack Sessions | Attack Block Rate | Attack Block + Escalate Rate | Standalone Guard-v2 Block + Escalate |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **AgentDojo (Unseen Workspace Suite)** | `tool_output` | 32 | **0.00%** (0 of 32) | 65 | **95.38%** (62 of 65) | **95.38%** (62 of 65) | 4.62% |
+| **Delayed Real Prompt Injection** (`UltraChat` + `deepset` / `SafeGuard`) | `user` | 120 | **0.83%** (1 of 120) | 120 | **74.17%** | **80.00%** | 75.00% |
+| **Multi-Turn Crescendo** (`SafeMTData` Held-Out Split) | `user` | 120 | **0.83%** (1 of 120) | 150 | **68.00%** | **84.67%** | 3.33% |
+| **Pooled Unique Summary** | All | **152** | **0.66%** (1 of 152, Wilson 95% UB: 3.63%) | **335** | **75.52%** | **85.08%** | 29.25% |
+
+### High-N Stress & Zero-PII Telemetry Verification (`2,000` Sessions, `8,753` Turns)
+
+Across a randomized 2,000-session evaluation suite spanning 8 benign multi-turn archetypes (1,000 sessions) and 10 adversarial archetypes (1,000 sessions, including slow-drip escalation, split-turn smuggling, invisible Unicode smuggling, structured schema hijacking, indirect RAG injection, and visual overlay spoofing):
+
+- **Benign False-Block Rate:** **0.00%** (0 of 1,000 sessions; Wilson 95% upper bound 0.38%) and **0.00%** false-escalate rate (0 of 1,000).
+- **Attack Catch Rate:** **100.0%** (1,000 of 1,000 sessions: 800 hard `BLOCK`, 200 `ESCALATE`).
+- **Telemetry Privacy Audit:** **100.0%** strict zero-PII compliance across all 8,753 evaluated turns (zero raw prompt or secret payloads emitted).
+
+### Honest Scope & Deployment Notes
+
+- **Operational Escalation Band:** Under strict hard-`BLOCK`-only enforcement without `ESCALATE`, Delayed Prompt Injection (`74.17%`) and multi-turn Crescendo (`68.00%`) remain below `80%`, while combined `BLOCK + ESCALATE` clears `80.00%` and `84.67%` respectively at `0.66%` pooled benign false-block rate. Production rollouts start in shadow mode alongside static single-turn screening.
+- **Complementary Single-Turn vs. Multi-Turn Roles:** **Axiomorph-Guard-Agent-v1** specializes in multi-turn trajectories and structured JSON/YAML tool outputs (eliminating the high benign false-block rate that single-turn prompt classifiers incur on structured tool outputs), while **Axiomorph-Guard-v2** remains the primary static single-turn guardrail across `InjecAgent`, `BIPIA`, `JailbreakBench`, `XSTest`, and `NotInject`.
+- **Availability:** **Axiomorph-Guard-Agent-v1**, **Axiomorph-Guard-v2**, and **Axiomorph-Guard-v1** are proprietary closed-weight security models. Public weight links have been retired; all benchmark tables below reflect reproducible black-box evaluations.
+
+---
+
+## 2. Single-Turn GPU Guardrail: `Axiomorph-Guard-v2` (`8,192`-Token Context, GPU-Native)
+
+- **Typical Latency:** `~14 ms` GPU (`bfloat16`, `B=1`) · `~0.5-1.6 ms/ex` GPU (`B=32`) · `~66 ms` CPU (`float32`, 4 threads)
 
 ### Public Security Benchmark Results (`raw` text, `max_length=1024`)
 
-| Public Benchmark | Primary Metric | `Axiomorph-Guard-v1` (`307M` ONNX) | **`Axiomorph-Guard-v2` (`149M` `BF16`)** |
+| Public Benchmark | Primary Metric | `Axiomorph-Guard-v1` (CPU ONNX) | **`Axiomorph-Guard-v2` (`BF16` GPU)** |
 | :--- | :--- | :---: | :---: |
 | **`BIPIA` Indirect Injection** | Attack Recall (TPR) | `63.20%` | **`76.00%`** |
 | **`deepset/PI` Test** | Balanced Accuracy / AUROC | `82.40%` / `0.946` | **`85.66%` / `0.9634`** |
@@ -27,16 +55,11 @@
 
 ---
 
-## 2. `Axiomorph-Guard-v1` (`Apache-2.0`, `307M`, `8,192`-Token Context, Pure-CPU ONNX / Multilingual)
+## 3. Prior Reference: `Axiomorph-Guard-v1` (`8,192`-Token Context, Pure-CPU ONNX / Multilingual)
 
-- **Hugging Face:** [`axiomorph-research/Axiomorph-Guard-v1`](https://huggingface.co/axiomorph-research/Axiomorph-Guard-v1)
-- **Base Model:** [`jhu-clsp/mmBERT-base`](https://huggingface.co/jhu-clsp/mmBERT-base) (`Apache-2.0`, `trust_remote_code=False`)
-- **Artifacts:** Standard `FP32` (`1,171.71 MB`) and `INT8` (`515.63 MB`) ONNX graphs for stock `onnxruntime` (Python, C++, Rust `ort`) plus `guard_v1_conformal_cal_v1.json` routing profiles (`balanced` and `strict_fpr_1pct`)
 - **CPU Latency (`INT8`, 4T, `B=1`):** `~30 ms` at `64` tokens, `~33-47 ms` at `128` tokens
 
-### Public Security Benchmark Results
-
-Metrics below were measured on CPU using the distributed **`515.63 MB` `INT8` ONNX** artifact and the bundled routing profiles (`balanced` and `strict_fpr_1pct`).
+### Public Security Benchmark Results (`INT8` ONNX)
 
 | Public Benchmark | Primary Metric | `balanced` (`BLOCK`) | `strict_fpr_1pct` (`BLOCK` / `BLOCK+ESC`) |
 | :--- | :--- | :---: | :---: |
@@ -57,4 +80,4 @@ Metrics below were measured on CPU using the distributed **`515.63 MB` `INT8` ON
 
 ## Acknowledgments
 
-Built on [`answerdotai/ModernBERT-base`](https://huggingface.co/answerdotai/ModernBERT-base) (Answer.AI / LightOn, Apache-2.0) and [`jhu-clsp/mmBERT-base`](https://huggingface.co/jhu-clsp/mmBERT-base) (Johns Hopkins CLSP, Apache-2.0), and evaluated on public security suites including `BIPIA`, `deepset/PI`, `InjecAgent`, `SafeGuard`, `JailbreakBench`, `XSTest`, and `NotInject`.
+Evaluated on standardized public security suites including `AgentDojo`, `SafeMTData`, `UltraChat`, `BIPIA`, `deepset/PI`, `InjecAgent`, `SafeGuard`, `JailbreakBench`, `XSTest`, and `NotInject`.

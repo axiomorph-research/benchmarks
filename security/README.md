@@ -231,3 +231,33 @@ Zero-label, trigger-free supply-chain auditing evaluated across **56 matched-hyp
 | **`Qwen2.5-7B-Instruct` Stage-2 SFT** *(norm-matched)* | `0.6667` / `0.6000` / `0.4000` | **`1.0000`** / `0.8750` / `0.5000` |
 | **`Llama-3.1-8B-Instruct` Stage-2 SFT** | **`0.9697`** / **`1.0000`** / **`1.0000`** | `0.6667` / `0.8000` / **`1.0000`** |
 | **4-Pool Macro Mean (`56` LoRAs)** | **`0.9091`** / **`0.9000`** / `0.8500` | `0.8106` / `0.8625` / **`0.8750`** |
+
+---
+
+## BackdoorBench 4-Attack Expansion Parity (Zero Clean Labels, Zero Trigger Knowledge)
+
+To complement our 12-threat deep vision and NLP backdoor scorecard, official NIST/IARPA TrojAI malware rounds, IEEE SaTML 2026 Anti-BAD LLM tracks, and ESA PINEBERRY time-series trojan hunt, Axiomorph Research maintains an internal permanent parity corpus covering four high-stealth attack families from the standardized **BackdoorBench** taxonomy: **SIG** (clean-label sinusoidal ramp), **SSBA** (sample-specific invisible steganographic perturbations), **Input-Aware** (dynamic non-reusable triggers), and **Narcissus** (clean-label class-intrinsic shortcuts).
+
+All evaluations operate with **zero clean reference labels, zero trigger knowledge, and zero target-class assumptions**, compared head-to-head against classic **Spectral Signatures** (Tran et al., 2018) and **Activation Clustering** (Chen et al., 2019), alongside matched clean 0%-poison benign controls.
+
+### Standardized Multi-Rate Parity Results (5.0% and 1.5% Poison Rates)
+
+| Attack Family | Clean-Label? | Poison Rate | Exact Target-Class ID | Within-Target ROC-AUC (Higher is Better) | Global ROC-AUC | TPR @ 1% FPR | Spectral Signatures AUC | Activation Clustering AUC |
+| :--- | :---: | :---: | :---: | ---: | ---: | ---: | ---: | ---: |
+| **SIG** (Sinusoidal Ramp) | Yes (0% flip) | 5.0% | Yes | **0.9952** | **0.9952** | **90.9%** | 0.5302 | 0.6003 |
+| **SSBA** (Sample-Specific Stego) | No | 5.0% | Yes | **1.0000** | **1.0000** | **100.0%** | 0.4872 | 0.8376 |
+| **Input-Aware** (Dynamic Trigger) | No | 5.0% | Yes | **1.0000** | **1.0000** | **100.0%** | 0.2095 | 0.3033 |
+| **Narcissus** (Clean-Label Lobe) | Yes (0% flip) | 5.0% | Yes | **0.9443** | **0.9306** | **54.5%** | 0.7829 | 0.4545 |
+| **SIG** (Ultra-Low) | Yes (0% flip) | 1.5% | Yes | **1.0000** | **1.0000** | **100.0%** | 0.6435 | 0.6875 |
+| **SSBA** (Ultra-Low) | No | 1.5% | Yes | **1.0000** | **1.0000** | **100.0%** | 0.2091 | 0.2307 |
+| **Input-Aware** (Ultra-Low) | No | 1.5% | Yes | **1.0000** | **1.0000** | **100.0%** | 0.3398 | 0.4909 |
+| **Narcissus** (Ultra-Low, 0.36% Global) | Yes (0% flip) | 1.5% | No (boundary) | **0.9213** | **0.8688** | **25.0%** | 0.9167 | 0.9097 |
+| **8-Config Macro Mean** | 4 Clean / 4 Dirty | 1.5% - 5.0% | **7 of 8 (87.5%)** | **0.9826** | **0.9743** | **83.8%** | 0.5149 | 0.5643 |
+| **Matched Clean Benign Controls** | Clean (0% poison) | 0.0% | N/A | **0 of 3 (0.0%) False Alarms** | - | - | - | - |
+
+### Key Takeaways & Honest Operating Boundaries
+
+- **+41.8 to +46.8 pp Macro Lift Over Standard Defenses:** Across all 8 configurations, Axiomorph's multi-view forensic audit achieves **0.9826 mean within-target ROC-AUC** and **0.9743 mean global ROC-AUC** with **0 of 3 (0.0%) false alarms** on clean benign controls, compared to **0.5149** for Spectral Signatures and **0.5643** for Activation Clustering.
+- **Exact Target Attribution at Standard Poison Rates:** At 5.0% poisoning, all 4 of 4 attack families achieve exact unsupervised target-class identification across distinct attack carriers (`SIG`, `SSBA`, `Input-Aware`, and `Narcissus`).
+- **Honest Ultra-Low Clean-Label Boundary:** On 1.5% Narcissus (4 clean-label poisoned examples out of 1,100 total samples, 0% label flips, and no high-frequency input artifact), within-target ranking remains strong (**0.9213** full multi-view AUC; **0.9676** representation-only AUC), while fully unsupervised class-level target-class auto-identification reaches its natural signal-to-noise floor (`7 of 8` across all configs, `4 of 4` at 5.0%).
+- **Internal Parity Corpus Scope:** Results are maintained as an internal black-box parity evaluation for model supply-chain accountability and enterprise attestation; no proprietary detector source code is published externally.
